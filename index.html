@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>UGC NET Geography — Mock Test (200 Questions)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#ffffff; --bg2:#f3f5fb; --panel:#ffffff; --card:#f5f7fc;
+--accent:#6c8dff; --accent2:#000; --good:#4ade80; --bad:#f87171; --warn:#a78bfa;
+--text:#000; --muted:#000; --line:#d3d8ea;
+padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;}
+html,body{height:100%;}
+body{margin:0;background:#fff;color:#000;font-family:'Inter',sans-serif;min-height:100%;}
+h1,h2,h3,.brand{font-family:'Sora',sans-serif;}
+.screen{display:none;min-height:100vh;padding:20px;}
+.screen.active{display:block;}
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;align-items:center;
+justify-content:space-between;gap:12px;padding:14px 18px;background:rgba(255,255,255,.9);
+backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:20px;margin-bottom:18px;flex-wrap:wrap;}
+.brand{font-weight:700;font-size:17px;}
+.timer{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 16px;
+font-family:'Sora',sans-serif;font-weight:700;font-size:15px;}
+.timer.low{border-color:var(--bad);background:#fde8e8;}
+.btn{border:none;border-radius:14px;padding:11px 20px;font-family:'Inter',sans-serif;font-weight:600;
+font-size:14px;cursor:pointer;transition:transform .15s ease;color:#000;}
+.btn:active{transform:scale(.96);}
+.btn-primary{background:linear-gradient(135deg,var(--accent),#a78bfa);color:#000;}
+.btn-ghost{background:var(--card);color:#000;border:1px solid var(--line);}
+.btn-outline{background:transparent;color:#000;border:1px solid var(--accent);}
+.btn-danger{background:transparent;color:#000;border:1px solid var(--bad);}
+.btn-warn{background:transparent;color:#000;border:1px solid var(--warn);}
+.btn-success{background:#dcfce7;color:#166534;border:1px solid #86efac;}
+.btn:disabled{opacity:.35;cursor:not-allowed;}
+
+.hero{max-width:640px;margin:6vh auto 0;text-align:center;}
+.hero h1{font-size:clamp(28px,5vw,42px);margin:0 0 10px;line-height:1.15;color:#000;}
+.hero p{color:#000;font-size:15px;line-height:1.6;}
+.rules{background:var(--panel);border:1px solid var(--line);border-radius:24px 24px 24px 4px;
+padding:24px 26px;margin:28px auto;max-width:640px;text-align:left;}
+.rules li{margin-bottom:9px;color:#000;font-size:14.5px;line-height:1.5;}
+.check-row{display:flex;align-items:center;gap:10px;max-width:640px;margin:0 auto 22px;
+background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px;}
+.check-row input{width:18px;height:18px;accent-color:var(--accent);}
+.center{text-align:center;}
+.gate-card{max-width:420px;margin:14vh auto 0;background:var(--panel);border:1px solid var(--line);border-radius:26px 26px 26px 4px;padding:30px 28px;text-align:center;}
+.gate-card h2{margin:0 0 8px;}
+.gate-card p{font-size:14px;line-height:1.5;margin:0;}
+.field{width:100%;padding:13px 16px;border:1px solid var(--line);border-radius:14px;font-size:15px;font-family:'Inter',sans-serif;color:#000;background:var(--card);margin:16px 0 8px;outline:none;}
+.field:focus{border-color:var(--accent);}
+.err{color:#000;background:#fde8e8;border-radius:10px;font-size:13px;}
+.err:not(:empty){padding:8px 12px;margin-bottom:10px;}
+.hint{background:#fff7d6;border:1px solid #f0d878;border-radius:12px;padding:9px 12px;font-size:13.5px;font-weight:600;margin-top:14px;color:#000;}
+body.exam-on{-webkit-user-select:none;user-select:none;}
+#fsOverlay{position:fixed;inset:0;background:#fff;z-index:100;display:none;align-items:center;justify-content:center;padding:20px;}
+.footer-credit{text-align:center;color:#000;font-size:12.5px;margin-top:36px;}
+
+.pw-wrap{position:relative;margin:16px 0 8px;}
+.pw-wrap .field{margin:0;padding-right:48px;}
+.eye-btn{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;padding:4px;line-height:1;opacity:.7;display:flex;align-items:center;justify-content:center;}
+.eye-btn:hover{opacity:1;}
+.eye-btn svg{width:20px;height:20px;fill:none;stroke:#333;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.eye-btn.showing svg .pupil{display:none;}
+.eye-btn.showing svg .slash{display:block;}
+.eye-btn svg .slash{display:none;}
+
+.exam-wrap{display:grid;grid-template-columns:1fr 300px;gap:16px;max-width:1180px;margin:0 auto;}
+@media(max-width:860px){.exam-wrap{grid-template-columns:1fr;}}
+.qcard{background:var(--panel);border:1px solid var(--line);border-radius:26px 26px 26px 4px;
+padding:26px 28px;min-height:340px;}
+.qmeta{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px;}
+.unit-tag{background:rgba(108,141,255,.18);color:#000;border-radius:999px;padding:5px 14px;
+font-size:12.5px;font-weight:600;display:none;}
+.qnum{color:#000;font-size:13px;}
+.passage{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:16px 18px;
+font-size:13.5px;color:#000;line-height:1.6;margin-bottom:16px;}
+.qtext{font-size:17px;line-height:1.55;margin-bottom:20px;font-weight:500;white-space:pre-line;}
+.opt{display:flex;align-items:flex-start;gap:12px;background:var(--card);border:1px solid var(--line);
+border-radius:16px;padding:13px 16px;margin-bottom:10px;cursor:pointer;font-size:14.5px;transition:.15s;}
+.opt:hover{border-color:var(--accent);}
+.opt.selected{border-color:var(--accent);background:rgba(108,141,255,.15);}
+.opt .dot{width:18px;height:18px;border-radius:50%;border:2px solid #000;flex:0 0 18px;margin-top:1px;}
+.opt.selected .dot{border-color:var(--accent);background:var(--accent);}
+.nav-row{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap;}
+.nav-row .left, .nav-row .right{display:flex;gap:10px;flex-wrap:wrap;}
+
+.palette{background:var(--panel);border:1px solid var(--line);border-radius:26px;padding:18px;
+height:fit-content;position:sticky;top:100px;max-height:calc(100vh - 120px);overflow-y:auto;}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:14px;font-size:11.5px;color:#000;}
+.legend div{display:flex;align-items:center;gap:6px;}
+.sw{width:11px;height:11px;border-radius:4px;flex:0 0 11px;}
+.grid-q{display:grid;grid-template-columns:repeat(auto-fill,minmax(36px,1fr));gap:7px;margin-bottom:16px;}
+.pbtn{aspect-ratio:1;border-radius:10px;border:none;font-family:'Sora',sans-serif;font-weight:700;
+font-size:12.5px;cursor:pointer;color:#000;display:flex;align-items:center;justify-content:center;}
+.pbtn.cur{outline:2px solid #000;}
+.st-nv{background:#e3e6f2;color:#000;}
+.st-na{background:var(--bad);}
+.st-an{background:var(--good);}
+.st-mk{background:var(--warn);}
+
+.result-wrap{max-width:820px;margin:0 auto;}
+.score-hero{background:var(--panel);border:1px solid var(--line);border-radius:26px 26px 26px 4px;
+padding:30px;text-align:center;margin-bottom:20px;}
+.score-hero .big{font-family:'Sora',sans-serif;font-weight:800;font-size:52px;color:#000;}
+.stat-row{display:flex;justify-content:center;gap:26px;margin-top:14px;flex-wrap:wrap;}
+.stat{color:#000;font-size:13px;}
+.stat b{color:#000;font-size:16px;display:block;font-family:'Sora',sans-serif;}
+table.unit-tbl{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);
+border-radius:18px;overflow:hidden;margin-bottom:22px;}
+table.unit-tbl th,table.unit-tbl td{padding:11px 14px;font-size:13.5px;text-align:left;border-bottom:1px solid var(--line);color:#000;}
+table.unit-tbl th{font-weight:600;font-size:12px;}
+.review-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:12px;}
+.review-card.wrong{border-color:rgba(248,113,113,.7);}
+.review-card.right{border-color:rgba(74,222,128,.8);}
+.rlabel{font-size:12px;font-weight:700;margin-bottom:6px;color:#000;}
+.ans-line{font-size:13px;color:#000;margin-top:4px;}
+
+.admin-wrap{max-width:900px;margin:0 auto;}
+.admin-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px;}
+.admin-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin-bottom:14px;}
+.admin-card .q-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px;}
+.admin-card .q-num{font-weight:700;font-size:14px;color:var(--accent);}
+.admin-card .q-text{font-size:14.5px;line-height:1.5;margin-bottom:8px;white-space:pre-line;}
+.admin-card .opts-list{font-size:13px;color:#333;margin-bottom:8px;}
+.admin-card .opts-list span{display:inline-block;margin-right:12px;}
+.admin-actions{display:flex;gap:8px;flex-wrap:wrap;}
+.form-row{margin-bottom:12px;}
+.form-row label{display:block;font-size:13px;font-weight:600;margin-bottom:4px;}
+.form-row select,.form-row input,.form-row textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px;font-family:inherit;background:var(--card);}
+.form-row textarea{min-height:70px;resize:vertical;}
+.opt-inputs{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+@media(max-width:600px){.opt-inputs{grid-template-columns:1fr;}}
+.admin-link{font-size:12px;color:#6c8dff;cursor:pointer;text-decoration:underline;margin-top:16px;display:inline-block;}
+.admin-link:hover{color:#4a6fd8;}
+
+@media print{
+.btn,.footer-credit,.admin-link{display:none!important;}
+.screen{min-height:0;padding:0;}
+body{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+tr,.review-card,.score-hero{page-break-inside:avoid;}
+.result-wrap{max-width:100%;}
+}
+</style>
+</head>
+<body>
+
+<div class="screen active" id="gateScreen">
+<div class="gate-card">
+<h2>🔒 Enter Password</h2>
+<p>A password is required to start the test.</p>
+<div class="hint">💡 Hint: Ask your Professor</div>
+<div class="pw-wrap">
+<input type="password" id="pwInput" class="field" placeholder="Password" autocomplete="off">
+<button type="button" class="eye-btn" data-target="pwInput" title="Show/Hide" aria-label="Show password">
+<svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle class="pupil" cx="12" cy="12" r="3"/><line class="slash" x1="4" y1="4" x2="20" y2="20"/></svg>
+</button>
+</div>
+<div class="err" id="pwErr"></div>
+<button class="btn btn-primary" id="pwBtn" style="padding:12px 30px;">Unlock →</button>
+<div style="margin-top:18px;">
+<span class="admin-link" id="adminLink">🔑 Admin Login</span>
+</div>
+</div>
+</div>
+
+<div class="screen" id="nameScreen">
+<div class="gate-card">
+<h2>Your Name</h2>
+<p>Please enter your name before starting the test.</p>
+<input type="text" id="nameInput" class="field" placeholder="Full name" autocomplete="off">
+<div class="err" id="nameErr"></div>
+<button class="btn btn-primary" id="nameBtn" style="padding:12px 30px;">Continue →</button>
+</div>
+</div>
+
+<div class="screen" id="restartScreen">
+<div class="gate-card">
+<h2>🔁 Password to Restart</h2>
+<p>Enter the password to restart the test.</p>
+<div class="hint">💡 Hint: Ask your Professor</div>
+<div class="pw-wrap">
+<input type="password" id="rsInput" class="field" placeholder="Password" autocomplete="off">
+<button type="button" class="eye-btn" data-target="rsInput" title="Show/Hide" aria-label="Show password">
+<svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle class="pupil" cx="12" cy="12" r="3"/><line class="slash" x1="4" y1="4" x2="20" y2="20"/></svg>
+</button>
+</div>
+<div class="err" id="rsErr"></div>
+<button class="btn btn-primary" id="rsBtn" style="padding:12px 30px;">Restart →</button>
+</div>
+</div>
+
+<div class="screen" id="adminLoginScreen">
+<div class="gate-card">
+<h2>🔑 Admin Login</h2>
+<p>Enter the password for the teacher panel.</p>
+<div class="pw-wrap">
+<input type="password" id="adminPwInput" class="field" placeholder="Admin Password" autocomplete="off">
+<button type="button" class="eye-btn" data-target="adminPwInput" title="Show/Hide" aria-label="Show password">
+<svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle class="pupil" cx="12" cy="12" r="3"/><line class="slash" x1="4" y1="4" x2="20" y2="20"/></svg>
+</button>
+</div>
+<div class="err" id="adminPwErr"></div>
+<button class="btn btn-primary" id="adminPwBtn" style="padding:12px 30px;">Login →</button>
+<button class="btn btn-ghost" id="adminBackBtn" style="margin-top:10px;">← Back</button>
+</div>
+</div>
+
+<div class="screen" id="adminPanel">
+<div class="admin-wrap">
+<div class="admin-top">
+<div>
+<h2 style="margin:0;">🛠️ Admin Panel</h2>
+<p style="margin:4px 0 0;font-size:13px;color:#555;">Add / edit / delete questions. Changes are saved in localStorage.</p>
+</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;">
+<button class="btn btn-success" id="addQBtn">+ Add Question</button>
+<button class="btn btn-primary" id="saveAllBtn">💾 Save All</button>
+<button class="btn btn-ghost" id="adminExitBtn">Exit Admin</button>
+</div>
+</div>
+
+<div id="addFormBox" style="display:none;margin-bottom:20px;">
+<div class="admin-card">
+<h3 style="margin-top:0;" id="formTitle">New Question</h3>
+<div class="form-row">
+<label>Question Text</label>
+<textarea id="fText" placeholder="Write the question..."></textarea>
+</div>
+<div class="form-row">
+<label>Options (4)</label>
+<div class="opt-inputs">
+<input type="text" id="fOpt0" placeholder="Option 1">
+<input type="text" id="fOpt1" placeholder="Option 2">
+<input type="text" id="fOpt2" placeholder="Option 3">
+<input type="text" id="fOpt3" placeholder="Option 4">
+</div>
+</div>
+<div class="form-row">
+<label>Correct Option (1-4)</label>
+<select id="fAns">
+<option value="0">1</option>
+<option value="1">2</option>
+<option value="2">3</option>
+<option value="3">4</option>
+</select>
+</div>
+<div style="display:flex;gap:10px;">
+<button class="btn btn-primary" id="saveQBtn">Save Question</button>
+<button class="btn btn-ghost" id="cancelQBtn">Cancel</button>
+</div>
+</div>
+</div>
+
+<div id="adminQList"></div>
+</div>
+</div>
+
+<div class="screen" id="startScreen">
+<div class="hero">
+<h1>UGC NET Geography Mock Test</h1>
+<p>200 Questions - 2 Papers (100 + 100)</p>
+</div>
+<div class="rules">
+<h3 style="margin-top:0;">Instructions</h3>
+<ul>
+<li>कुल 200 प्रश्न (हर प्रश्न 2 अंक), समय: 240 मिनट। हर प्रश्न के 4 विकल्प हैं, एक चुनें।</li>
+<li>दायीं तरफ का Question Palette बताता है कौन सा प्रश्न answered / not answered / marked for review है।</li>
+<li>Negative marking नहीं है — हर प्रश्न का जवाब देने की कोशिश करें।</li>
+<li><b>हरा</b> = Answered, <b>लाल</b> = Not Answered, <b>बैंगनी</b> = Marked for Review, ग्रे = Not Visited।</li>
+<li>समय खत्म होने पर टेस्ट अपने-आप submit हो जाएगा।</li>
+<li><b>ज़रूरी:</b> अगर आपने कोई दूसरा tab या window खोली, तो टेस्ट तुरंत अपने-आप submit हो जाएगा।</li>
+</ul>
+</div>
+<label class="check-row"><input type="checkbox" id="agreeBox"> I have read the instructions.</label>
+<div class="center"><button class="btn btn-primary" id="startBtn" disabled style="padding:14px 34px;font-size:15px;">Start Test →</button></div>
+</div>
+
+<div class="screen" id="examScreen">
+<div class="topbar">
+<div class="brand">UGC NET <span>Geography</span> Mock Test</div>
+<div style="display:flex;align-items:center;gap:12px;">
+<div class="timer" id="timerBox">240:00</div>
+<button class="btn btn-danger" id="submitBtn">Submit Test</button>
+</div>
+</div>
+<div class="exam-wrap">
+<div class="qcard">
+<div class="qmeta">
+<span class="unit-tag" id="unitTag"></span>
+<span class="qnum" id="qNumLabel"></span>
+</div>
+<div class="passage" id="passageBox" style="display:none;"></div>
+<div class="qtext" id="qText"></div>
+<div id="optsBox"></div>
+<div class="nav-row">
+<div class="left">
+<button class="btn btn-ghost" id="prevBtn">← Previous</button>
+<button class="btn btn-outline" id="clearBtn">Clear Response</button>
+</div>
+<div class="right">
+<button class="btn btn-warn" id="markBtn">Mark for Review & Next</button>
+<button class="btn btn-primary" id="nextBtn">Save & Next →</button>
+</div>
+</div>
+</div>
+<div class="palette">
+<div class="legend">
+<div><span class="sw st-an"></span>Answered</div>
+<div><span class="sw st-na"></span>Not answered</div>
+<div><span class="sw st-mk"></span>Marked</div>
+<div><span class="sw st-nv"></span>Not visited</div>
+</div>
+<div class="grid-q" id="paletteGrid"></div>
+<div style="font-size:12px;text-align:center;">Tap a question number to jump to it</div>
+</div>
+</div>
+</div>
+
+<div class="screen" id="resultScreen">
+<div class="result-wrap">
+<div class="score-hero">
+<div id="resName" style="font-size:16px;font-weight:700;margin-bottom:4px;"></div>
+<div id="resNote" style="font-size:13px;margin-bottom:6px;">Your Score</div>
+<div class="big" id="scoreBig">0/400</div>
+<div class="stat-row">
+<div class="stat"><b id="stAttempt">0</b>Attempted</div>
+<div class="stat"><b id="stNotAttempt">0</b>Not Attempted</div>
+<div class="stat"><b id="stCorrect">0</b>Correct</div>
+<div class="stat"><b id="stWrong">0</b>Wrong</div>
+<div class="stat"><b id="stSkip">0</b>Skipped</div>
+<div class="stat"><b id="stPct">0%</b>Percentage</div>
+</div>
+</div>
+
+<div class="center" style="margin:6px 0 20px;">
+<button class="btn btn-primary" id="keyBtn" style="padding:13px 30px;">📋 Answer Key</button>
+</div>
+
+<div id="keyBox" style="display:none;">
+<h3>Answer Key</h3>
+<div style="overflow-x:auto;">
+<table class="unit-tbl">
+<thead>
+<tr><th>Q.No</th><th>Correct Option</th><th>Your Option</th><th>Result</th></tr>
+</thead>
+<tbody id="keyTbody"></tbody>
+</table>
+</div>
+
+<h3>Answer Review</h3>
+<div id="reviewList"></div>
+
+<div class="center" style="margin:20px 0 6px;">
+<button class="btn btn-outline" id="pdfBtn" style="padding:13px 30px;">🖨️ Print / Save as PDF</button>
+</div>
+</div>
+
+<div class="center" style="margin:24px 0 36px;"><button class="btn btn-primary" id="retakeBtn" style="padding:13px 30px;">Retake Test</button></div>
+</div>
+</div>
+
+<div id="fsOverlay">
+<div class="gate-card" style="margin:0;">
+<h2>⚠️ Full screen exited</h2>
+<p>Return to full screen to continue the test. Questions stay hidden and the timer keeps running.</p>
+<button class="btn btn-primary" id="fsBackBtn" style="padding:12px 30px;margin-top:18px;">Return to Full Screen</button>
+</div>
+</div>
+
+<script>
+// sawal: [unit, question, options, sahi index, (optional) passage]
+const DEFAULT_Q = [[1, "Which of the following represents the correct sequence of metamorphic grade from lowest to highest?", ["Slate → Schist → Phyllite → Gneiss", "Slate → Phyllite → Schist → Gneiss", "Phyllite → Slate → Gneiss → Schist", "Schist → Slate → Phyllite → Gneiss"], 1], [1, "Match List-I (Theories of Mountain Building/Tectonics) with List-II (Propounders):\nList-I (Theory)  |  List-II (Propounder)\nA. Thermal Contraction Theory  |  I. Arthur Holmes\nB. Sliding Continent Theory  |  II. Leopold Kober\nC. Convection Current Theory  |  III. Harold Jeffreys\nD. Geosynclinal Orogen Theory  |  IV. Reginald Daly", ["A-III, B-IV, C-I, D-II", "A-IV, B-III, C-II, D-I", "A-III, B-I, C-IV, D-II", "A-II, B-IV, C-I, D-III"], 0], [1, "Identify the correct statements regarding fluvial transportation:\n1. Traction involves the rolling or dragging of the heaviest bedload along the river floor.\n2. Saltation refers to the bouncing movement of sand and pebbles along the riverbed.\n3. Suspension carries dissolved chemical minerals in the water column.\n4. Flotation transports lightweight organic debris on the water surface.", ["1, 2 and 3 only", "1, 2 and 4 only", "2, 3 and 4 only", "1, 3 and 4 only"], 1], [1, "Given below are two statements:\nStatement I: Varves are annual layers of silt and clay deposited in glacial lakes, where coarse light-coloured layers form in summer and fine dark layers form in winter.\nStatement II: Drumlins are glacio-fluvial landforms formed by meltwater streams flowing beneath stagnant ice.", ["Both Statement I and Statement II are true", "Both Statement I and Statement II are false", "Statement I is true but Statement II is false", "Statement I is false but Statement II is true"], 2], [1, "Arrange the following slope evolution models/concepts in chronological order of their proposal:\n1. Slope Decline (W.M. Davis)\n2. Slope Replacement (Walther Penck)\n3. Parallel Retreat of Slope (L.C. King)\n4. Nine-Unit Land Surface Model (Dalrymple et al.)", ["1, 2, 3, 4", "2, 1, 3, 4", "1, 3, 2, 4", "3, 1, 2, 4"], 0], [1, "Which of the following discontinuities separates the Upper Mantle from the Lower Mantle?", ["Conrad Discontinuity", "Mohorovičić Discontinuity", "Repetti Discontinuity", "Gutenberg Discontinuity"], 2], [1, "Consider the following local winds and identify the COLD winds among them:\n1. Mistral\n2. Zonda\n3. Bora\n4. Buran\n5. Santa Ana", ["1, 3 and 4 only", "1, 2 and 5 only", "2, 3 and 4 only", "3, 4 and 5 only"], 0], [1, "Match List-I (Köppen Climatic Symbol) with List-II (Climatic Region):\nList-I (Symbol)  |  List-II (Climatic Region)\nA. Af  |  I. Tropical Steppe Climate\nB. BSh  |  II. Marine West Coast Climate\nC. Cf  |  III. Tropical Rainforest Climate\nD. Aw  |  IV. Tropical Savanna Climate", ["A-III, B-I, C-II, D-IV", "A-I, B-III, C-II, D-IV", "A-III, B-II, C-I, D-IV", "A-IV, B-I, C-II, D-III"], 0], [1, "Given below are two statements:\nAssertion (A): Absolute instability in the atmosphere occurs when the Environmental Lapse Rate (ELR) exceeds the Dry Adiabatic Lapse Rate (DALR).\nReason (R): Under absolute instability, a rising parcel of unsaturated air remains warmer and less dense than the surrounding air, accelerating upward convection.", ["Both A and R are true and R is the correct explanation of A", "Both A and R are true but R is NOT the correct explanation of A", "A is true but R is false", "A is false but R is true"], 0], [1, "Which of the following is NOT a correct match of tropical cyclone regional names?", ["Willy-Willy — Australia", "Baguio — Philippines", "Taifu — Japan", "Hurricane — South Indian Ocean"], 3], [1, "Arrange the following atmospheric gases in ascending order of their altitude of dominance in the heterosphere:\n1. Molecular Nitrogen layer\n2. Atomic Oxygen layer\n3. Helium layer\n4. Atomic Hydrogen layer", ["1, 2, 3, 4", "2, 1, 3, 4", "1, 3, 2, 4", "4, 3, 2, 1"], 0], [1, "Noctilucent clouds, composed of tiny ice crystals and visible during twilight at high latitudes, occur in which atmospheric layer?", ["Troposphere", "Stratosphere", "Mesosphere", "Thermosphere"], 2], [1, "Which of the following statements regarding Ocean Salinity and Composition are correct?\n1. Average chlorinity of ocean water is approximately 19.2‰.\n2. Highest surface salinity is recorded near the equator due to intense solar heating.\n3. Isohalines connect points of equal ocean salinity.\n4. Magnesium is the second most abundant dissolved ion in seawater after Chlorine.", ["1 and 3 only", "1, 2 and 3 only", "2 and 4 only", "1, 3 and 4 only"], 0], [1, "Match List-I (Submarine Ridge/Feature) with List-II (Ocean):\nList-I (Submarine Feature)  |  List-II (Ocean)\nA. Carlsberg Ridge  |  I. South Atlantic Ocean\nB. Walvis Ridge  |  II. North Atlantic Ocean\nC. Wyville-Thomson Ridge  |  III. Indian Ocean\nD. Albatross Plateau  |  IV. South-East Pacific Ocean", ["A-III, B-I, C-II, D-IV", "A-I, B-III, C-II, D-IV", "A-III, B-II, C-I, D-IV", "A-IV, B-I, C-II, D-III"], 0], [1, "Who propounded the \"Dynamic Theory of Tides\" taking into account Earth's rotation, Coriolis force, and ocean basin geometry?", ["Isaac Newton", "Pierre-Simon Laplace", "George Howard Darwin", "William Whewell"], 1], [1, "Identify the INCORRECT statement regarding ocean currents:", ["Western boundary currents are narrow, deep, and swift due to western intensification.", "Canary, Benguela, and Humboldt currents are cold eastern boundary currents.", "The Brazil Current is the strongest and deepest western boundary current in the world.", "Eastern boundary currents are broad, shallow, and diffusive."], 2], [1, "Which of the following marine organisms form siliceous oozes on the deep ocean floor?", ["Pteropods and Globigerina", "Diatoms and Radiolarians", "Coccolithophores and Foraminifera", "Corals and Sponges"], 1], [1, "The Monterey Submarine Canyon is located off the coast of:", ["California (USA)", "Nova Scotia (Canada)", "Portugal", "Western Australia"], 0], [2, "According to Lindeman’s Ten Percent Law (1942), what percentage of energy is lost at each successive trophic level transfer?", ["10%", "50%", "80%", "90%"], 3], [2, "Match List-I (Pedogenic Regime) with List-II (Climatic Condition):\nList-I (Pedogenic Regime)  |  List-II (Climatic Condition)\nA. Laterization  |  I. Semi-arid grasslands\nB. Podzolization  |  II. Cold, waterlogged tundra\nC. Calcification  |  III. Hot and humid tropics\nD. Gleization  |  IV. Cool, humid boreal forests", ["A-III, B-IV, C-I, D-II", "A-IV, B-III, C-I, D-II", "A-III, B-I, C-IV, D-II", "A-II, B-IV, C-I, D-III"], 0], [2, "Arrange the following international environmental milestones in chronological order (oldest to newest):\n1. Brundtland Commission Report (Our Common Future)\n2. Earth Summit (Rio de Janeiro / Agenda 21)\n3. Kyoto Protocol Adoption\n4. Paris Climate Agreement", ["1, 2, 3, 4", "2, 1, 3, 4", "1, 3, 2, 4", "1, 2, 4, 3"], 0], [2, "Given below are two statements:\nStatement I: In an aquatic ecosystem, the pyramid of biomass is typically inverted because phytoplankton have a rapid turnover rate despite low standing biomass.\nStatement II: The term 'Ecosystem' was coined by Ernst Haeckel in 1866.", ["Both Statement I and Statement II are true", "Both Statement I and Statement II are false", "Statement I is true but Statement II is false", "Statement I is false but Statement II is true"], 2], [2, "Which of the following statements regarding Constitutional Provisions for Environment in India are true?\n1. Article 48A directs the State to protect and improve the environment and safeguard forests and wildlife.\n2. Article 51A(g) makes it a Fundamental Duty of every citizen to protect and improve the natural environment.\n3. Both Article 48A and Article 51A(g) were added by the 44th Constitutional Amendment Act, 1978.", ["1 and 2 only", "2 and 3 only", "1 and 3 only", "1, 2 and 3"], 0], [2, "Which UN agency partnered with UNEP in 1975 to launch the International Environmental Education Programme (IEEP)?", ["UNDP", "FAO", "UNESCO", "UNICEF"], 2], [2, "Identify the INCORRECT statement regarding UN-REDD+:", ["REDD stands for Reducing Emissions from Deforestation and Forest Degradation in developing countries.", "The '+' signifies conservation, sustainable management of forests, and enhancement of forest carbon stocks.", "UN-REDD+ is directly monitored under Sustainable Development Goal 6 (Clean Water and Sanitation).", "It operates as a climate mitigation mechanism under the UNFCCC framework."], 2], [2, "Which of the following soil horizons is known as the zone of eluviation (leaching)?", ["O-Horizon", "A-Horizon", "E-Horizon", "B-Horizon"], 2], [3, "In the Late Expanding Stage (Stage 3) of the Demographic Transition Model:", ["Total population increases with an increasing growth rate.", "Total population increases with a declining growth rate.", "Total population decreases due to negative growth rate.", "Both birth and death rates remain high and fluctuating."], 1], [3, "Match List-I (Population Pyramid Shape) with List-II (Country Example):\nList-I (Pyramid Shape)  |  List-II (Country Example)\nA. Expansive  |  I. Italy\nB. Bell-Shaped  |  II. Ghana\nC. Stationary / Transitioning  |  III. USA\nD. Constrictive  |  IV. India", ["A-II, B-III, C-IV, D-I", "A-III, B-II, C-IV, D-I", "A-II, B-IV, C-III, D-I", "A-I, B-III, C-IV, D-II"], 0], [3, "Which of the following statements are NOT correct about Thomas Malthus’s Theory of Population?\n1. Unchecked population grows geometrically while food supply grows arithmetically.\n2. Positive checks include famine, war, pestilence, and disease.\n3. Malthus based his theory primarily on empirical data from Eastern European agrarian economies.\n4. Malthus assumed continuous technological breakthroughs in agriculture would prevent subsistence crises.", ["1 and 2 only", "3 and 4 only", "2 and 3 only", "1 and 4 only"], 1], [3, "Match List-I (Migration/Spatial Model) with List-II (Propounder):\nList-I (Model / Concept)  |  List-II (Propounder)\nA. Laws of Migration  |  I. Wilbur Zelinsky\nB. Intervening Opportunities Model  |  II. Everett S. Lee\nC. Hypothesis of Mobility Transition  |  III. Samuel Stouffer\nD. Push-Pull Migration Framework  |  IV. E.G. Ravenstein", ["A-IV, B-III, C-I, D-II", "A-IV, B-I, C-III, D-II", "A-II, B-III, C-I, D-IV", "A-III, B-IV, C-I, D-II"], 0], [3, "Arrange the following Urban Land Use / Settlement Theories in chronological order of their formulation:\n1. Concentric Zone Model (Burgess)\n2. Central Place Theory (Christaller)\n3. Sector Theory (Hoyt)\n4. Multiple Nuclei Model (Harris & Ullman)", ["1, 2, 3, 4", "1, 3, 2, 4", "2, 1, 3, 4", "1, 2, 4, 3"], 0], [3, "Identify the correct statements regarding Edge Cities:\n1. The term 'Edge City' was coined by Joel Garreau in 1991.\n2. Edge cities contain more residential bedrooms than office/retail jobs.\n3. They function as multifunctional employment and commercial centers on urban fringes.\n4. They are strictly government-planned satellite towns without private developer involvement.", ["1 and 2 only", "1 and 3 only", "2 and 4 only", "3 and 4 only"], 1], [3, "In Walter Christaller’s Central Place Theory, the k-values for Marketing, Transport, and Administrative principles are respectively:", ["k = 3, k = 4, k = 7", "k = 4, k = 3, k = 7", "k = 7, k = 4, k = 3", "k = 3, k = 7, k = 4"], 0], [3, "Which of the following urban scholars coined the phrase \"Urbanism as a Way of Life\"?", ["A.E. Smailes", "Louis Wirth", "Kingsley Davis", "Lewis Mumford"], 1], [3, "A settlement pattern that develops linearly along both sides of a river, canal, railway line, or highway is termed:", ["Nebular pattern", "Radial pattern", "Ribbon / Linear pattern", "Circular pattern"], 2], [4, "Arrange the following crop combination delineation methods in chronological order (oldest to newest):\n1. J.C. Weaver's Minimum Deviation Method\n2. K. Doi's Modification\n3. S.M. Rafiullah's Maximum Positive Deviation Method\n4. J.T. Coppock's Variance Method", ["1, 2, 3, 4", "1, 3, 2, 4", "2, 1, 3, 4", "1, 2, 4, 3"], 0], [4, "Which of the following is NOT one of the five criteria used by Derwent Whittlesey in his classification of World Agricultural Systems (1936)?", ["Crop and livestock association", "Methods and techniques used to grow crops and raise livestock", "Intensity of application of labor, capital, and organization", "Per capita calorie consumption of the farming household"], 3], [4, "Match List-I (Agricultural Branch) with List-II (Focus Area):\nList-I (Agricultural Branch)  |  List-II (Focus Area)\nA. Viticulture  |  I. Vegetable cultivation\nB. Olericulture  |  II. Fruit cultivation\nC. Pomology  |  III. Grape cultivation\nD. Apiculture  |  IV. Bee keeping", ["A-III, B-I, C-II, D-IV", "A-I, B-III, C-II, D-IV", "A-III, B-II, C-I, D-IV", "A-II, B-I, C-III, D-IV"], 0], [4, "Arrange the following Industrial Location Theorists in chronological order of their major works:\n1. Alfred Weber\n2. Edgar M. Hoover\n3. August Lösch\n4. Walter Isard\n5. Allan Pred", ["1, 3, 2, 4, 5", "1, 2, 3, 4, 5", "1, 3, 4, 2, 5", "3, 1, 2, 4, 5"], 0], [4, "In Alfred Weber's Least Cost Theory, the line connecting points of equal additional transport cost where transport cost increase equals labor cost savings is called:", ["Isotim", "Isodapane", "Critical Isodapane", "Isopleth"], 2], [4, "Which of the following statements about Knowledge-Based Industries are correct?\n1. Pharmaceuticals, biotechnology, and telecommunications are examples of knowledge-based industries.\n2. Tier-I industries comprise knowledge producers such as R&D institutions and universities.\n3. Tier-II industries comprise business innovators that commercialize knowledge.\n4. They face zero financial risk due to massive tangible physical assets.", ["1, 2 and 3 only", "1 and 4 only", "2, 3 and 4 only", "1, 2, 3 and 4"], 0], [4, "According to Edward Ullman’s Spatial Interaction Model, which three conditions govern interaction between two regions?", ["Complementarity, Transferability, and Intervening Opportunity", "Distance Decay, Agglomeration, and Market Threshold", "Centrality, Connectivity, and Accessibility", "Backwash Effect, Spread Effect, and Cumulative Causation"], 0], [4, "Match List-I (Regional Development Theory/Concept) with List-II (Scholar):\nList-I (Theory / Concept)  |  List-II (Scholar)\nA. Cumulative Causation & Backwash Effect  |  I. John Friedmann\nB. Core-Periphery Four-Stage Model  |  II. Albert O. Hirschman\nC. Trickling-Down & Polarization Effects  |  III. Gunnar Myrdal\nD. Growth Pole Theory  |  IV. François Perroux", ["A-III, B-I, C-II, D-IV", "A-II, B-I, C-III, D-IV", "A-III, B-IV, C-II, D-I", "A-I, B-III, C-II, D-IV"], 0], [4, "Which of the following is the ONLY South American founding member of OPEC?", ["Brazil", "Argentina", "Venezuela", "Ecuador"], 2], [4, "Which of the following pairs of major industrial centers and dominant industries is CORRECTLY matched?", ["Pittsburgh — Iron and Steel", "Lusaka — Shipbuilding", "Florence — Aircraft Manufacturing", "Los Angeles — Heavy Automobile Assembly"], 0], [5, "Who propounded the \"Zone and Strata Theory\" of human race classification and migration?", ["A.C. Haddon", "Griffith Taylor", "A.L. Kroeber", "B.S. Guha"], 1], [5, "Match List-I (Indigenous/Ethnic Group) with List-II (Country/Region):\nList-I (Indigenous Group)  |  List-II (Country / Region)\nA. Veddas  |  I. Japan (Hokkaido)\nB. Ainu  |  II. Algeria / North Africa\nC. Ashanti  |  III. Sri Lanka\nD. Berbers  |  IV. Ghana", ["A-III, B-I, C-IV, D-II", "A-III, B-IV, C-I, D-II", "A-I, B-III, C-IV, D-II", "A-II, B-I, C-IV, D-III"], 0], [5, "Identify the INCORRECT statement regarding nutritional deficiency and environmental diseases:", ["Pellagra is caused by a severe deficiency of Niacin (Vitamin B3).", "Beri-beri results from a deficiency of Thiamine (Vitamin B1).", "Lathyrism is caused by excessive consumption of Lathyrus sativus (Khesari dal).", "Acute Encephalitis Syndrome (Chamki fever) is a genetic disorder caused by Vitamin D toxicity."], 3], [5, "Who authored the acclaimed cultural geography book India: A Sacred Geography?", ["Diana L. Eck", "Rana P.B. Singh", "David Sopher", "Yi-Fu Tuan"], 0], [5, "Boundaries drawn by external colonial powers across an existing cultural landscape without regard to ethnic or linguistic divisions (e.g., Radcliffe Line, colonial borders in Africa) are classified as:", ["Antecedent boundaries", "Subsequent boundaries", "Superimposed boundaries", "Relict boundaries"], 2], [5, "Given below are two statements regarding Halford Mackinder’s Heartland Theory:\nStatement I: Mackinder revised his famous dictum in 1919 to state: \"Who rules East Europe commands the Heartland; Who rules the Heartland commands the World-Island; Who rules the World-Island commands the World.\"\nStatement II: In Mackinder's model, India and Western Europe fall within the 'Outer or Insular Crescent'.", ["Both Statement I and Statement II are true", "Both Statement I and Statement II are false", "Statement I is true but Statement II is false", "Statement I is false but Statement II is true"], 2], [5, "Match List-I (Geopolitics Book) with List-II (Author):\nList-I (Book)  |  List-II (Author)\nA. Critical Geopolitics  |  I. Saul B. Cohen\nB. Geopolitics: Re-visioning World Politics  |  II. Gerard Toal (Gearóid Ó Tuathail)\nC. Geopolitics of the World System  |  III. John Agnew\nD. The Geography of the Peace  |  IV. Nicholas Spykman", ["A-II, B-III, C-I, D-IV", "A-III, B-II, C-I, D-IV", "A-II, B-I, C-III, D-IV", "A-IV, B-III, C-I, D-II"], 0], [5, "Match List-I (Regional Organization) with List-II (Headquarters):\nList-I (Organization)  |  List-II (Headquarters)\nA. NATO  |  I. Jakarta, Indonesia\nB. ASEAN  |  II. Paris, France\nC. OECD  |  III. Kathmandu, Nepal\nD. SAARC  |  IV. Brussels, Belgium", ["A-IV, B-I, C-II, D-III", "A-IV, B-II, C-I, D-III", "A-I, B-IV, C-II, D-III", "A-III, B-I, C-II, D-IV"], 0], [5, "Which of the following is considered the world's oldest regional organization (originating from the 1889–90 First International Conference of American States)?", ["Arab League", "Organization of American States (OAS)", "European Free Trade Association (EFTA)", "African Union (OAU)"], 1], [6, "Match List-I (Scholar) with List-II (Major Work):\nList-I (Scholar)  |  List-II (Major Work)\nA. Ibn Khaldun  |  I. Almagest\nB. Ptolemy  |  II. Muqaddimah\nC. Pierre d'Ailly  |  III. Kosmos\nD. Alexander von Humboldt  |  IV. Imago Mundi", ["A-II, B-I, C-IV, D-III", "A-II, B-IV, C-I, D-III", "A-I, B-II, C-IV, D-III", "A-III, B-I, C-IV, D-II"], 0], [6, "Which German geographer argued in the late 19th century that since human behavior cannot be subjected to rigid scientific laws, the study of man should be removed from geography, reducing geography strictly to geophysics?", ["Ferdinand von Richthofen", "Georg Gerland", "Friedrich Ratzel", "Alfred Hettner"], 1], [6, "Arrange the following geographical works in chronological order (oldest to newest):\n1. General History of Nature and Theory of the Heavens (Immanuel Kant)\n2. Anthropogeographie (Friedrich Ratzel)\n3. Influences of Geographic Environment (Ellen Churchill Semple)\n4. The Nature of Geography (Richard Hartshorne)\n5. The Condition of Postmodernity (David Harvey)", ["1, 2, 3, 4, 5", "1, 3, 2, 4, 5", "2, 1, 3, 4, 5", "1, 2, 4, 3, 5"], 0], [6, "According to D.R. Stoddart, which Darwinian theme directly influenced both 'scientific determinism' and 'possibilism' in modern geographic thought?", ["The idea of change through time", "The idea of organization and ecology", "The struggle for existence and natural selection", "The randomness of variation in nature"], 1], [6, "Match List-I (Philosophical Perspective) with List-II (Key Proponent):\nList-I (Perspective)  |  List-II (Key Proponent)\nA. Humanism (Topophilia)  |  I. Manuel Castells\nB. Postmodernism (Time-Space Compression)  |  II. Yi-Fu Tuan\nC. Network Society & Space of Flows  |  III. William Bunge\nD. Quantitative Spatial Analysis  |  IV. David Harvey", ["A-II, B-IV, C-I, D-III", "A-IV, B-II, C-I, D-III", "A-II, B-I, C-IV, D-III", "A-III, B-IV, C-I, D-II"], 0], [6, "Identify the correct statements regarding Feminist Geography:\n1. Feminist geographers examine the interconnections between gender relations, power, and everyday spaces.\n2. It heavily favors qualitative methodologies such as ethnography, oral histories, and lived-experience narratives over abstract positivist models.\n3. Gillian Rose, Doreen Massey, and Linda McDowell are prominent feminist geographers.", ["1 and 2 only", "2 and 3 only", "1 and 3 only", "1, 2 and 3"], 3], [6, "Who described geography as \"a bridge between the natural and social sciences\"?", ["Gerhard Schott", "Halford Mackinder", "Carl Ritter", "Vidal de la Blache"], 0], [6, "Which of the following scholars belong to the Classical Greek period of geographic thought?\n1. Thales\n2. Hecataeus\n3. Herodotus\n4. Bernhardus Varenius\n5. Strabo", ["1, 2 and 3 only", "1, 2, 3 and 5 only", "2, 3 and 4 only", "1, 4 and 5 only"], 0], [7, "Arrange the following bands of the Electromagnetic Spectrum in ascending order of wavelength (shortest to longest):\n1. X-rays\n2. Ultraviolet (UV)\n3. Visible Light\n4. Near-Infrared (NIR)\n5. Microwaves", ["1, 2, 3, 4, 5", "1, 3, 2, 4, 5", "2, 1, 3, 4, 5", "5, 4, 3, 2, 1"], 0], [7, "Which of the following satellites is NOT a geostationary/geosynchronous satellite?", ["INSAT-3D", "METEOSAT", "GOMS", "Landsat-9"], 3], [7, "Arrange the following Global Navigation Satellite Systems (GNSS) in chronological order of their initial launch/development:\n1. GPS (USA)\n2. GLONASS (Russia/USSR)\n3. BeiDou (China)\n4. Galileo (European Union)", ["1, 2, 3, 4", "2, 1, 3, 4", "1, 2, 4, 3", "1, 3, 2, 4"], 0], [7, "In a drainage basin, if the number of 2nd-order streams is 38 and the number of 3rd-order streams is 9, what is the Bifurcation Ratio (Rb)?", ["3.00", "4.22", "6.33", "12.66"], 1], [7, "Match List-I (Scale/Index) with List-II (Application):\nList-I (Scale / Index)  |  List-II (Application)\nA. Wentworth Scale  |  I. Tornado intensity\nB. Saffir-Simpson Scale  |  II. Sediment grain size\nC. Fujita Scale  |  III. Earthquake magnitude\nD. Richter Scale  |  IV. Hurricane wind speed", ["A-II, B-IV, C-I, D-III", "A-II, B-I, C-IV, D-III", "A-IV, B-II, C-I, D-III", "A-III, B-IV, C-I, D-II"], 0], [7, "Which of the following statements regarding Chi-Square (χ²) Test are NOT true?\n1. It is a non-parametric statistical test.\n2. It is restricted to nominal/frequency (categorical) data.\n3. It is a parametric test that requires data to follow a strict normal distribution.\n4. In a goodness-of-fit test, the null hypothesis states that the difference between observed and expected frequencies is highly significant.", ["1 and 2 only", "3 and 4 only", "2 and 3 only", "1 and 4 only"], 1], [7, "Given below are two statements:\nStatement I: Vector data format stores geographic features as points, lines, and polygons, offering a compact data structure and high positional precision.\nStatement II: An Ogive is a graphical curve obtained by plotting cumulative frequencies against class boundaries.", ["Both Statement I and Statement II are true", "Both Statement I and Statement II are false", "Statement I is true but Statement II is false", "Statement I is false but Statement II is true"], 0], [7, "If a linear regression model explains 92% of the variance in the dependent variable, the Coefficient of Determination (R²) will be:", ["Near 0", "Near −1", "0.92 (Near 1)", "Greater than 1"], 2], [7, "Which thematic map technique uses proportional arrows or lines of varying width to depict movement, migration, or trade volume, and is classified as a dynamic map?", ["Choropleth Map", "Isopleth Map", "Dasymetric Map", "Flow Map"], 3], [7, "Infrared Colour Photography (False Colour Composite) is most effective in remote sensing for analyzing:", ["Subsurface geological faults", "Plant vigor, crop diseases, and water pollution", "Cloud-top temperatures at night", "Bathymetric depth in deep trenches"], 1], [8, "Arrange the following Himalayan peaks in descending order of their elevation:\n1. Kanchenjunga\n2. Lhotse\n3. Makalu\n4. Dhaulagiri\n5. Annapurna", ["1, 2, 3, 4, 5", "1, 3, 2, 4, 5", "1, 2, 4, 3, 5", "2, 1, 3, 4, 5"], 0], [8, "Match List-I (Himalayan River) with List-II (Source Region):\nList-I (River)  |  List-II (Source Region)\nA. Ravi  |  I. Bara Lacha Pass (Himachal Pradesh)\nB. Chenab  |  II. Rakas Lake near Manasarovar (Tibet)\nC. Satluj  |  III. Near Rohtang Pass / Bara Banghal\nD. Indus  |  IV. Bokhar Chu Glacier near Manasarovar", ["A-III, B-I, C-II, D-IV", "A-I, B-III, C-II, D-IV", "A-III, B-II, C-I, D-IV", "A-IV, B-I, C-II, D-III"], 0], [8, "Which of the following rivers is NOT a tributary of the Krishna River?", ["Koyna", "Bhima", "Musi", "Manjra"], 3], [8, "Match List-I (Drainage Pattern) with List-II (Indian River Example):\nList-I (Drainage Pattern)  |  List-II (Indian River Example)\nA. Dendritic  |  I. Narmada (Rift valley)\nB. Radial  |  II. Mahanadi\nC. Centripetal  |  III. Subarnarekha (Chotanagpur dome)\nD. Pinnate / Trellis  |  IV. Chambal / Inland basins", ["A-II, B-III, C-IV, D-I", "A-II, B-I, C-IV, D-III", "A-IV, B-III, C-II, D-I", "A-I, B-III, C-IV, D-II"], 0], [8, "Arrange the following Indian States/Union Territories in decreasing order of the length of their coastline:\n1. Andaman & Nicobar Islands\n2. Gujarat\n3. Andhra Pradesh\n4. Tamil Nadu", ["1, 2, 3, 4", "2, 1, 3, 4", "1, 2, 4, 3", "2, 1, 4, 3"], 0], [8, "Arrange the following Indian States in ascending order of their date of full statehood formation:\n1. Mizoram\n2. Goa\n3. Chhattisgarh\n4. Uttarakhand\n5. Jharkhand", ["1, 2, 3, 4, 5", "2, 1, 3, 4, 5", "1, 2, 4, 3, 5", "1, 2, 3, 5, 4"], 0], [8, "According to Census 2011, arrange the following Scheduled Languages of India in descending order of total speakers:\n1. Hindi\n2. Bengali\n3. Marathi\n4. Telugu\n5. Tamil", ["1, 2, 3, 4, 5", "1, 2, 4, 3, 5", "1, 3, 2, 4, 5", "1, 2, 3, 5, 4"], 0], [8, "Arrange the following Scheduled Tribes of India in descending order of their population size (Census 2011):\n1. Bhil\n2. Gond\n3. Santhal\n4. Munda", ["1, 2, 3, 4", "2, 1, 3, 4", "1, 2, 4, 3", "2, 1, 4, 3"], 0], [8, "Which of the following pairs of Indian Tribes and their primary State of residence are CORRECTLY matched?\n1. Bhil — Madhya Pradesh & Gujarat\n2. Tharu — Uttar Pradesh & Uttarakhand\n3. Bhutia — Sikkim & Uttarakhand\n4. Gaddi — Rajasthan", ["1, 2 and 3 only", "1 and 4 only", "2, 3 and 4 only", "1, 2, 3 and 4"], 0], [8, "Identify the Census years in which India's overall Sex Ratio recorded an increase over the immediately preceding census:\n1. 1951\n2. 1971\n3. 1981\n4. 2001\n5. 2011", ["1, 3, 4 and 5 only", "1, 2, 3 and 4 only", "2, 3 and 5 only", "1, 4 and 5 only"], 0], [8, "Arrange the following Indian Census years in descending order of decadal population growth rate (%):\n1. 1971 Census\n2. 1991 Census\n3. 1961 Census\n4. 2011 Census", ["1, 2, 3, 4", "1, 3, 2, 4", "2, 1, 3, 4", "3, 1, 2, 4"], 0], [8, "Match List-I (Multipurpose River Valley Project) with List-II (State):\nList-I (Project)  |  List-II (State)\nA. Nagarjuna Sagar  |  I. Kerala\nB. Shivasamudram  |  II. Tamil Nadu\nC. Mettur  |  III. Karnataka\nD. Idukki  |  IV. Andhra Pradesh / Telangana", ["A-IV, B-III, C-II, D-I", "A-III, B-IV, C-II, D-I", "A-IV, B-II, C-III, D-I", "A-I, B-III, C-II, D-IV"], 0], [8, "The Maski Band of the Dharwar Craton and the Champion Reefs in Karnataka are famous for significant reserves of:", ["Uranium", "Diamond", "Gold", "Platinum"], 2], [8, "Match List-I (Major Indian Earthquake) with List-II (Year of Occurrence):\nList-I (Earthquake)  |  List-II (Year)\nA. Koyna  |  I. 1993\nB. Darbhanga (Bihar-Nepal)  |  II. 2001\nC. Latur (Killari)  |  III. 1967\nD. Bhuj (Kutch)  |  IV. 1988", ["A-III, B-IV, C-I, D-II", "A-III, B-I, C-IV, D-II", "A-IV, B-III, C-I, D-II", "A-I, B-IV, C-III, D-II"], 0], [8, "Identify the INCORRECT statement regarding Natural Disasters in India:", ["The Rashtriya Barh Ayog (National Flood Commission) estimated about 40 million hectares of India as flood-prone.", "Roughly 15% of India's landmass is vulnerable to landslide hazards.", "Tuticorin lies in a higher seismic sensitivity zone (Zone IV) compared to Kolkata (Zone II).", "The 26 December 2004 disaster was triggered by an undersea megathrust earthquake off Sumatra causing the Indian Ocean Tsunami."], 2], [8, "Which of the following statements regarding Indian Forests are correct?\n1. Deodar (Cedrus deodara) grows in the North-Western Himalayas between 1500 m and 2500 m altitude.\n2. Chir Pine (Pinus roxburghii) grows between 900 m and 1800 m and is a major commercial source of resin.\n3. Tropical thorny forests of Acacia, Khejri, and Babool characterize the semi-arid Aravalli tracts of Rajasthan.", ["1 and 2 only", "2 and 3 only", "1 and 3 only", "1, 2 and 3"], 3], [8, "Which two mountain passes connect Sikkim with the Tibet Autonomous Region?", ["Nathu La and Jelep La", "Lipulekh and Niti La", "Bara-lacha La and Rohtang Pass", "Bomdi La and Diphu Pass"], 0], [8, "Which of the following statements about India's Iron and Steel Industry are true?\n1. Visakhapatnam Steel Plant is India's first shore-based integrated steel plant using imported coking coal.\n2. Visvesvaraya Iron and Steel Limited (VISL) is located at Bhadravati in Karnataka.\n3. India is currently the world's largest producer of crude steel, surpassing China.", ["1 and 2 only", "2 and 3 only", "1 and 3 only", "1, 2 and 3"], 0], [9, "Due to active sea-floor spreading along the Mid-Atlantic Ridge, the distance is gradually increasing between:", ["New York and London", "Delhi and Tokyo", "Paris and Berlin", "Lima and Buenos Aires"], 0, "Plate tectonics theory postulates that the Earth's lithosphere is divided into rigid plates that move relative to one another over the plastic asthenosphere. Major tectonic interactions occur along three types of plate margins: divergent, convergent, and transform boundaries. Sea-floor spreading along mid-oceanic ridges creates new oceanic crust, causing continents on opposite flanks to drift apart, whereas subduction along ocean-continent and ocean-ocean convergent margins generates deep oceanic trenches, volcanic arcs, and fold mountain chains. Transform faults accommodate horizontal shear motion without creating or destroying lithosphere."], [9, "Which of the following islands sits directly astride a divergent plate boundary?", ["Sri Lanka", "Iceland", "Madagascar", "Taiwan"], 1, "Plate tectonics theory postulates that the Earth's lithosphere is divided into rigid plates that move relative to one another over the plastic asthenosphere. Major tectonic interactions occur along three types of plate margins: divergent, convergent, and transform boundaries. Sea-floor spreading along mid-oceanic ridges creates new oceanic crust, causing continents on opposite flanks to drift apart, whereas subduction along ocean-continent and ocean-ocean convergent margins generates deep oceanic trenches, volcanic arcs, and fold mountain chains. Transform faults accommodate horizontal shear motion without creating or destroying lithosphere."], [9, "Which of the following is NOT a direct evidence supporting Harry Hess's Sea-Floor Spreading hypothesis?", ["Symmetrical magnetic striping (paleomagnetism) across mid-ocean ridges", "Increasing age of oceanic sediments away from the ridge crest", "Gravitational tidal pull of the Moon and Sun", "Age progression of volcanic seamounts and guyots"], 2, "Plate tectonics theory postulates that the Earth's lithosphere is divided into rigid plates that move relative to one another over the plastic asthenosphere. Major tectonic interactions occur along three types of plate margins: divergent, convergent, and transform boundaries. Sea-floor spreading along mid-oceanic ridges creates new oceanic crust, causing continents on opposite flanks to drift apart, whereas subduction along ocean-continent and ocean-ocean convergent margins generates deep oceanic trenches, volcanic arcs, and fold mountain chains. Transform faults accommodate horizontal shear motion without creating or destroying lithosphere."], [9, "The San Andreas Fault in California represents which type of plate boundary?", ["Ocean-Continent Convergent Boundary", "Constructive Divergent Boundary", "Conservative Transform Boundary", "Continent-Continent Collision Zone"], 2, "Plate tectonics theory postulates that the Earth's lithosphere is divided into rigid plates that move relative to one another over the plastic asthenosphere. Major tectonic interactions occur along three types of plate margins: divergent, convergent, and transform boundaries. Sea-floor spreading along mid-oceanic ridges creates new oceanic crust, causing continents on opposite flanks to drift apart, whereas subduction along ocean-continent and ocean-ocean convergent margins generates deep oceanic trenches, volcanic arcs, and fold mountain chains. Transform faults accommodate horizontal shear motion without creating or destroying lithosphere."], [9, "The Andes Mountain chain in South America was formed by the convergence and subduction between:", ["Nazca Plate and South American Plate", "Cocos Plate and Caribbean Plate", "Pacific Plate and Eurasian Plate", "Scotia Plate and Antarctic Plate"], 0, "Plate tectonics theory postulates that the Earth's lithosphere is divided into rigid plates that move relative to one another over the plastic asthenosphere. Major tectonic interactions occur along three types of plate margins: divergent, convergent, and transform boundaries. Sea-floor spreading along mid-oceanic ridges creates new oceanic crust, causing continents on opposite flanks to drift apart, whereas subduction along ocean-continent and ocean-ocean convergent margins generates deep oceanic trenches, volcanic arcs, and fold mountain chains. Transform faults accommodate horizontal shear motion without creating or destroying lithosphere."], [9, "The atmospheric path length traveled by electromagnetic radiation before reaching a sensor is shortest in the case of:", ["Geostationary INSAT satellites", "Sun-synchronous Landsat satellites", "Low-altitude airborne photography", "High-altitude geostationary meteorological sensors"], 2, "Remote sensing involves acquiring information about Earth's surface features without physical contact using airborne or spaceborne sensors that record reflected or emitted electromagnetic radiation (EMR). Before reaching the sensor, EMR passes through a specific atmospheric path length and is selectively transmitted through spectral regions known as atmospheric windows. Satellite sensors operate primarily in sun-synchronous near-polar orbits for global resource mapping or geostationary orbits for continuous weather monitoring, and are evaluated across four key resolutions: spatial, spectral, temporal, and radiometric. Acquired imagery is subsequently processed and integrated into Geographic Information Systems (GIS) for spatial analysis."], [9, "The ability of a remote sensing sensor to distinguish specific narrow wavelength intervals (such as Red, Green, and Near-Infrared bands) defines its:", ["Spatial resolution", "Spectral resolution", "Radiometric resolution", "Temporal resolution"], 1, "Remote sensing involves acquiring information about Earth's surface features without physical contact using airborne or spaceborne sensors that record reflected or emitted electromagnetic radiation (EMR). Before reaching the sensor, EMR passes through a specific atmospheric path length and is selectively transmitted through spectral regions known as atmospheric windows. Satellite sensors operate primarily in sun-synchronous near-polar orbits for global resource mapping or geostationary orbits for continuous weather monitoring, and are evaluated across four key resolutions: spatial, spectral, temporal, and radiometric. Acquired imagery is subsequently processed and integrated into Geographic Information Systems (GIS) for spatial analysis."], [9, "Which of the following is a sensor/instrument rather than a remote sensing platform?", ["Unmanned Aerial Vehicle (Drone)", "Sun-synchronous Satellite", "Multispectral Scanner / Camera", "Research Aircraft"], 2, "Remote sensing involves acquiring information about Earth's surface features without physical contact using airborne or spaceborne sensors that record reflected or emitted electromagnetic radiation (EMR). Before reaching the sensor, EMR passes through a specific atmospheric path length and is selectively transmitted through spectral regions known as atmospheric windows. Satellite sensors operate primarily in sun-synchronous near-polar orbits for global resource mapping or geostationary orbits for continuous weather monitoring, and are evaluated across four key resolutions: spatial, spectral, temporal, and radiometric. Acquired imagery is subsequently processed and integrated into Geographic Information Systems (GIS) for spatial analysis."], [9, "Which of the following ISRO satellites belongs specifically to the Earth Observation System (EOS) series?", ["GSAT-29", "IRNSS-1A (NavIC)", "Oceansat-2", "KALPANA-1"], 2, "Remote sensing involves acquiring information about Earth's surface features without physical contact using airborne or spaceborne sensors that record reflected or emitted electromagnetic radiation (EMR). Before reaching the sensor, EMR passes through a specific atmospheric path length and is selectively transmitted through spectral regions known as atmospheric windows. Satellite sensors operate primarily in sun-synchronous near-polar orbits for global resource mapping or geostationary orbits for continuous weather monitoring, and are evaluated across four key resolutions: spatial, spectral, temporal, and radiometric. Acquired imagery is subsequently processed and integrated into Geographic Information Systems (GIS) for spatial analysis."], [9, "Which of the following is part of the data analysis phase rather than the data acquisition phase in geospatial technology?", ["Electromagnetic energy source", "Atmospheric window", "Spaceborne sensor", "GIS spatial overlay modeling"], 3, "Remote sensing involves acquiring information about Earth's surface features without physical contact using airborne or spaceborne sensors that record reflected or emitted electromagnetic radiation (EMR). Before reaching the sensor, EMR passes through a specific atmospheric path length and is selectively transmitted through spectral regions known as atmospheric windows. Satellite sensors operate primarily in sun-synchronous near-polar orbits for global resource mapping or geostationary orbits for continuous weather monitoring, and are evaluated across four key resolutions: spatial, spectral, temporal, and radiometric. Acquired imagery is subsequently processed and integrated into Geographic Information Systems (GIS) for spatial analysis."], [1, "Arrange the following landforms of Karst topography in logical sequence from surface dissolution to subterranean deposition:\n1. Terra Rossa & Lapies\n2. Sinkholes & Doline\n3. Uvala & Polje\n4. Cavern, Stalactites & Stalagmites", ["1, 2, 3, 4", "2, 1, 3, 4", "1, 3, 2, 4", "3, 2, 1, 4"], 0], [1, "Match List-I (Geomorphic Concept) with List-II (Scholar):\nList-I (Geomorphic Concept)  |  List-II (Scholar)\nA. Panfan & Pediplain  |  I. C.H. Crickmay\nB. Panplane  |  II. L.C. King\nC. Etchplain  |  III. J. Büdel\nD. Peneplain  |  IV. W.M. Davis", ["A-II, B-I, C-III, D-IV", "A-I, B-II, C-III, D-IV", "A-II, B-III, C-I, D-IV", "A-IV, B-I, C-III, D-II"], 0], [1, "Given below are two statements:\nAssertion (A): Point bars are depositional features formed on the convex (inner) bank of a river meander.\nReason (R): Helicoidal flow sweeps sediment across the channel floor from the eroding concave cut-bank toward the lower-velocity convex bank.", ["Both A and R are true and R is the correct explanation of A", "Both A and R are true but R is NOT the correct explanation of A", "A is true but R is false", "A is false but R is true"], 0], [1, "Which of the following volcanic hazards consists of a fast-moving, high-density mixture of hot volcanic ash, pumice, rock fragments, and superheated gases racing down the slopes of a volcano?", ["Lahar", "Pyroclastic Flow (Nuée Ardente)", "Pillow Lava", "Fumarole"], 1], [1, "Identify the INCORRECT match of Glacio-fluvial and Glacial landforms:", ["Eskers — Sinuous ridges of stratified sand and gravel deposited by sub-glacial streams", "Kames — Irregular mounds of stratified drift deposited against melting ice margins", "Roche Moutonnée — Asymmetrical bedrock hill smoothed on the stoss side and plucked on the lee side", "Yardangs — Crescent-shaped sand dunes formed by unidirectional desert winds"], 3], [1, "Arrange the following stages of the Bergeron-Findeisen (Ice-Crystal) precipitation process in chronological sequence:\n1. Coexistence of supercooled water droplets and ice crystals in cold clouds\n2. Saturation vapor pressure over ice is lower than over supercooled liquid water\n3. Rapid growth of ice crystals at the expense of evaporating water droplets\n4. Aggregation and riming of snowflakes until terminal velocity overcomes updrafts", ["1, 2, 3, 4", "2, 1, 3, 4", "1, 3, 2, 4", "2, 3, 1, 4"], 0], [1, "Match List-I (Thornthwaite 1948 Climatic Index) with List-II (Basis of Calculation):\nList-I (Climatic Index)  |  List-II (Basis of Calculation)\nA. Moisture Index (Im)  |  I. Ratio of summer concentration to annual thermal efficiency\nB. Thermal Efficiency (PE)  |  II. Surplus and deficit relative to water need\nC. Aridity Index (Ia)  |  III. Potential Evapotranspiration\nD. Summer Concentration  |  IV. Water deficit as percentage of water need", ["A-II, B-III, C-IV, D-I", "A-III, B-II, C-IV, D-I", "A-II, B-IV, C-III, D-I", "A-I, B-III, C-IV, D-II"], 0], [1, "Which of the following atmospheric circulation cells is thermally INDIRECT and driven by eddy momentum transport?", ["Hadley Cell", "Ferrel Cell", "Polar Cell", "Walker Cell"], 1], [1, "Given below are two statements:\nStatement I: During an El Niño event, the Walker Circulation weakens or reverses, causing warm surface waters to pool in the central and eastern equatorial Pacific.\nStatement II: A positive Indian Ocean Dipole (IOD) brings warmer sea surface temperatures to the western Indian Ocean and enhances monsoon rainfall over India.", ["Both Statement I and Statement II are true", "Both Statement I and Statement II are false", "Statement I is true but Statement II is false", "Statement I is false but Statement II is true"], 0], [1, "Which cloud genus is associated with continuous, widespread, steady rain or snow and completely obscures the Sun?", ["Cirrostratus", "Altocumulus", "Nimbostratus", "Cirrocumulus"], 2], [1, "In which layer of the atmosphere does temperature decrease with altitude up to approximately −90°C at the mesopause?", ["Troposphere", "Stratosphere", "Mesosphere", "Thermosphere"], 2], [1, "Match List-I (Ocean Trench) with List-II (Location):\nList-I (Ocean Trench)  |  List-II (Location)\nA. Sunda (Java) Trench  |  I. North-East Indian Ocean\nB. Puerto Rico Trench  |  II. North Atlantic Ocean\nC. Atacama (Peru-Chile) Trench  |  III. South-East Pacific Ocean\nD. Kermadec Trench  |  IV. South-West Pacific Ocean", ["A-I, B-II, C-III, D-IV", "A-II, B-I, C-III, D-IV", "A-I, B-III, C-II, D-IV", "A-IV, B-II, C-III, D-I"], 0], [1, "Arrange the following dissolved salts in seawater in decreasing order of their percentage share in total ocean salinity (35‰):\n1. Sodium Chloride (NaCl)\n2. Magnesium Chloride (MgCl2)\n3. Magnesium Sulphate (MgSO4)\n4. Calcium Sulphate (CaSO4)", ["1, 2, 3, 4", "1, 3, 2, 4", "2, 1, 3, 4", "1, 2, 4, 3"], 0], [1, "According to Charles Darwin’s Subsidence Theory of Coral Reefs, what is the correct evolutionary sequence?", ["Barrier Reef → Fringing Reef → Atoll", "Fringing Reef → Barrier Reef → Atoll", "Atoll → Fringing Reef → Barrier Reef", "Fringing Reef → Atoll → Barrier Reef"], 1], [1, "Which of the following ocean currents is a WARM current?", ["Oyashio Current", "Benguela Current", "Agulhas Current", "West Australian Current"], 2], [1, "Given below are two statements:\nAssertion (A): Neap tides have a significantly lower tidal range than Spring tides.\nReason (R): During Neap tides, the Sun, Earth, and Moon are aligned in syzygy (straight line).", ["Both A and R are true and R is the correct explanation of A", "Both A and R are true but R is NOT the correct explanation of A", "A is true but R is false", "A is false but R is true"], 2], [1, "The \"Stationary Wave Theory\" of tides was propounded by:", ["R.A. Harris", "William Whewell", "George Airy", "Pierre-Simon Laplace"], 0], [1, "Which submarine feature marks the true geological boundary between continental crust and oceanic crust?", ["Continental Shelf Break", "Base of the Continental Slope", "Abyssal Plain", "Mid-Oceanic Ridge"], 1], [2, "Match List-I (Ecological Term) with List-II (Propounder):\nList-I (Ecological Term)  |  List-II (Propounder)\nA. Ecosystem  |  I. Joseph Grinnell\nB. Ecological Niche  |  II. A.G. Tansley\nC. Biodiversity Hotspot  |  III. Norman Myers\nD. Deep Ecology  |  IV. Arne Naess", ["A-II, B-I, C-III, D-IV", "A-I, B-II, C-III, D-IV", "A-II, B-III, C-I, D-IV", "A-IV, B-I, C-III, D-II"], 0], [2, "Arrange the stages of Primary Ecological Succession (Hydrosere/Xerosere) in chronological order:\n1. Nudation\n2. Invasion (Migration & Ecesis)\n3. Competition and Coaction\n4. Reaction\n5. Stabilization (Climax)", ["1, 2, 3, 4, 5", "1, 3, 2, 4, 5", "2, 1, 3, 4, 5", "1, 2, 4, 3, 5"], 0], [2, "Which of the following Indian Biodiversity Hotspots includes the Nicobar Islands?", ["Indo-Burma Hotspot", "Sundaland Hotspot", "Himalaya Hotspot", "Western Ghats Hotspot"], 1], [2, "Match List-I (Environmental Convention/Protocol) with List-II (Primary Objective):\nList-I (Convention / Protocol)  |  List-II (Primary Objective)\nA. Basel Convention  |  I. Protection of the Ozone Layer\nB. Montreal Protocol  |  II. Control of Transboundary Hazardous Wastes\nC. Ramsar Convention  |  III. Persistent Organic Pollutants (POPs)\nD. Stockholm Convention  |  IV. Conservation of Wetlands", ["A-II, B-I, C-IV, D-III", "A-I, B-II, C-IV, D-III", "A-II, B-IV, C-I, D-III", "A-III, B-I, C-IV, D-II"], 0], [2, "Given below are two statements:\nStatement I: Eutrophication in freshwater lakes is primarily accelerated by excessive runoff of nitrates and phosphates, leading to algal blooms and severe dissolved oxygen depletion.\nStatement II: Biological Oxygen Demand (BOD) decreases sharply when organic sewage pollution increases in a river.", ["Both Statement I and Statement II are true", "Both Statement I and Statement II are false", "Statement I is true but Statement II is false", "Statement I is false but Statement II is true"], 2], [2, "In soil taxonomy (USDA), which soil order consists of dark, fertile grassland soils rich in organic matter and base saturation (e.g., Chernozems/Prairie soils)?", ["Oxisols", "Spodosols", "Mollisols", "Aridisols"], 2], [2, "Which of the following is an ex-situ biodiversity conservation method?", ["Biosphere Reserve", "National Park", "Cryopreservation & Seed Bank", "Wildlife Sanctuary"], 2], [2, "The \"Limits to Growth\" report (1972) using the World3 computer simulation model was commissioned by:", ["Club of Rome", "World Bank", "IUCN", "Intergovernmental Panel on Climate Change (IPCC)"], 0], [3, "Match List-I (Population Scholar) with List-II (Theory/Concept):\nList-I (Population Scholar)  |  List-II (Theory / Concept)\nA. Warren Thompson  |  I. Optimum Population Theory\nB. Edwin Cannan  |  II. Demographic Transition Model\nC. Josué de Castro  |  III. Social Capillarity Theory\nD. Arsène Dumont  |  IV. Geography of Hunger", ["A-II, B-I, C-IV, D-III", "A-I, B-II, C-IV, D-III", "A-II, B-IV, C-I, D-III", "A-III, B-I, C-IV, D-II"], 0], [3, "According to Mark Jefferson’s Law of the Primate City (1939), the ratio of population sizes of the largest, second-largest, and third-largest cities in a classic primate urban system typically approximates:", ["100 : 30 : 20", "100 : 50 : 33", "100 : 75 : 50", "100 : 10 : 5"], 0], [3, "In George Kingsley Zipf’s Rank-Size Rule, if the largest city in a country has a population of 6,000,000, what should be the expected population of the 4th-ranked city?", ["2,000,000", "1,500,000", "1,200,000", "600,000"], 1], [3, "Match List-I (Urban Concept) with List-II (Scholar):\nList-I (Urban Concept)  |  List-II (Scholar)\nA. Conurbation  |  I. Jean Gottmann\nB. Megalopolis  |  II. Patrick Geddes\nC. Ekistics  |  III. Constantinos Doxiadis\nD. Rural-Urban Fringe  |  IV. T.L. Smith / R.B. Andrews", ["A-II, B-I, C-III, D-IV", "A-I, B-II, C-III, D-IV", "A-II, B-III, C-I, D-IV", "A-IV, B-I, C-III, D-II"], 0], [3, "Given below are two statements:\nAssertion (A): Counter-urbanization involves the net migration of population and economic activities from large metropolitan centers toward smaller towns and rural areas.\nReason (R): Improvements in telecommunications, remote work infrastructure, and high urban congestion costs drive counter-urbanization in post-industrial economies.", ["Both A and R are true and R is the correct explanation of A", "Both A and R are true but R is NOT the correct explanation of A", "A is true but R is false", "A is false but R is true"], 0], [3, "Which of the following rural settlement patterns is most commonly found around tanks, lakes, or oasis depressions in semi-arid regions?", ["Linear pattern", "Circular / Hollow-circular pattern", "Star-like pattern", "T-shaped pattern"], 1], [3, "Who proposed the Three-Stage Model of Intra-Urban Structure in Developing/Colonial Cities (combining Indigenous core, Colonial zone, and Post-colonial periphery)?", ["T.G. McGee", "E.W. Burgess", "Chauncy Harris", "Brian Berry"], 0], [3, "Which demographic indicator measures the average number of daughters a woman would bear during her reproductive lifetime assuming current age-specific fertility and mortality rates?", ["Crude Birth Rate (CBR)", "Total Fertility Rate (TFR)", "Net Reproduction Rate (NRR)", "General Fertility Rate (GFR)"], 2], [3, "In Chandrasekhar and Deming’s formula for estimating vital events, what is the primary purpose?", ["Measuring rural-to-urban step migration", "Correcting under-registration in dual-record demographic surveys", "Calculating urban primacy index", "Estimating carrying capacity of agricultural land"], 1], [4, "In Johann Heinrich von Thünen’s Agricultural Location Model (The Isolated State, 1826), arrange the concentric land-use rings outward from the central market city:\n1. Market Gardening and Dairying\n2. Silviculture (Firewood and Timber)\n3. Intensive Grain Farming (without fallow)\n4. Three-Field System (Grain, Fallow, Pasture)\n5. Ranching (Livestock grazing)", ["1, 2, 3, 4, 5", "1, 3, 2, 4, 5", "2, 1, 3, 4, 5", "1, 2, 4, 3, 5"], 0], [4, "Which formula is used to calculate Bhatia’s Index of Crop Diversification?", ["(Percent of sown area under x crops) / (Number of x crops)", "∑ d² / n", "1 − ∑ (ai / A)²", "(Gross Cropped Area / Net Sown Area) × 100"], 0], [4, "Match List-I (Industrial Location Concept) with List-II (Scholar):\nList-I (Industrial Location Concept)  |  List-II (Scholar)\nA. Spatial Margins to Profitability  |  I. D.M. Smith\nB. Behavioral Matrix (Sub-optimal decision making)  |  II. Allan Pred\nC. Locational Interdependence (Ice-Cream Sellers)  |  III. Harold Hotelling\nD. Market Area Demand Cone  |  IV. August Lösch", ["A-I, B-II, C-III, D-IV", "A-II, B-I, C-III, D-IV", "A-I, B-III, C-II, D-IV", "A-IV, B-II, C-III, D-I"], 0], [4, "An industry whose raw materials lose significant weight during processing (e.g., sugarcane crushing, iron ore smelting, copper smelting) has a Material Index (MI) that is:", ["Equal to 1", "Greater than 1 (Weight-losing / Raw material oriented)", "Less than 1 (Weight-gaining / Market oriented)", "Always equal to 0"], 1], [4, "Arrange W.W. Rostow’s Five Stages of Economic Growth in chronological sequence:\n1. Traditional Society\n2. Pre-conditions for Take-off\n3. Take-off\n4. Drive to Maturity\n5. Age of High Mass Consumption", ["1, 2, 3, 4, 5", "1, 3, 2, 4, 5", "2, 1, 3, 4, 5", "1, 2, 4, 3, 5"], 0], [4, "Which of the following scholars is associated with the Growth Centre extension of Perroux’s Growth Pole theory in geographic space?", ["Jacques Boudeville", "Walt Rostow", "Bertil Ohlin", "David Ricardo"], 0], [4, "Given below are two statements:\nStatement I: Quaternary economic activities involve high-level information processing, research, financial consulting, and intellectual services.\nStatement II: Quinary economic activities refer to top-level executive decision-makers in government, science, universities, and corporations (\"gold-collar\" professionals).", ["Both Statement I and Statement II are true", "Both Statement I and Statement II are false", "Statement I is true but Statement II is false", "Statement I is false but Statement II is true"], 0], [4, "Match List-I (Major Global Mineral/Energy Region) with List-II (Country):\nList-I (Mineral / Energy Region)  |  List-II (Country)\nA. Ruhr Basin  |  I. Ukraine\nB. Krivoy Rog  |  II. Germany\nC. Mesabi Range  |  III. South Africa\nD. Witwatersrand  |  IV. USA", ["A-II, B-I, C-IV, D-III", "A-I, B-II, C-IV, D-III", "A-II, B-IV, C-I, D-III", "A-III, B-I, C-IV, D-II"], 0], [4, "Which of the following international economic blocs consists of Brazil, Russia, India, China, South Africa, and recent expansion members (Egypt, Ethiopia, Iran, UAE)?", ["MERCOSUR", "BRICS+", "APEC", "USMCA"], 1], [4, "What does the Transport Network Connectivity Index (β Beta Index) measure in graph theory?", ["Ratio of edges (e) to vertices (v), indicating network complexity (β = e / v)", "Shortest straight-line distance between two terminal nodes", "Total population served by a highway corridor", "Freight tariff per ton-kilometer"], 0], [5, "Match List-I (Cultural Geography Concept) with List-II (Scholar):\nList-I (Cultural Concept)  |  List-II (Scholar)\nA. Cultural Landscape (Morphology of Landscape)  |  I. Wilbur Zelinsky\nB. Doctrine of First Effective Settlement  |  II. Carl O. Sauer\nC. Innovation Diffusion Waves  |  III. Torsten Hägerstrand\nD. Cultural Hearth  |  IV. R.E. Dickinson / Jan Broek", ["A-II, B-I, C-III, D-IV", "A-I, B-II, C-III, D-IV", "A-II, B-III, C-I, D-IV", "A-IV, B-I, C-III, D-II"], 0], [5, "Which of the following languages belongs to the Sino-Tibetan language family?", ["Mandarin", "Swahili", "Hungarian", "Tamil"], 0], [5, "Boundaries that are drawn before the cultural landscape is populated or developed (e.g., 49th Parallel between USA and Canada) are termed:", ["Antecedent boundaries", "Subsequent boundaries", "Superimposed boundaries", "Consequent boundaries"], 0], [5, "Match List-I (Geopolitical Concept) with List-II (Propounder):\nList-I (Geopolitical Concept)  |  List-II (Propounder)\nA. Lebensraum & Organic State Theory  |  I. Nicholas J. Spykman\nB. Rimland Theory  |  II. Friedrich Ratzel\nC. Sea Power Theory  |  III. Alexander de Seversky\nD. Air Power Geopolitics  |  IV. Alfred Thayer Mahan", ["A-II, B-I, C-IV, D-III", "A-I, B-II, C-IV, D-III", "A-II, B-IV, C-I, D-III", "A-III, B-I, C-IV, D-II"], 0], [5, "Who introduced the Unified Field Theory of Political Geography (Idea → Decision → Movement → Field → Political Area)?", ["Stephen B. Jones", "Richard Hartshorne", "Jean Gottmann", "Isaiah Bowman"], 0], [5, "Given below are two statements:\nAssertion (A): Gerrymandering refers to the deliberate manipulation of electoral district boundaries to favor a specific political party or demographic group.\nReason (R): It relies on techniques such as 'packing' opposition voters into a few districts and 'cracking' them across many districts to dilute their voting strength.", ["Both A and R are true and R is the correct explanation of A", "Both A and R are true but R is NOT the correct explanation of A", "A is true but R is false", "A is false but R is true"], 0], [5, "Under the United Nations Convention on the Law of the Sea (UNCLOS), what is the maximum breadth of the Exclusive Economic Zone (EEZ) measured from the baseline?", ["12 nautical miles", "24 nautical miles", "200 nautical miles", "350 nautical miles"], 2], [5, "Which of the following states is a Buffer State historically located between India and China in the Eastern Himalayas?", ["Bhutan", "Sri Lanka", "Maldives", "Malaysia"], 0], [5, "Who wrote Social Justice and the City (1973), marking a pivotal shift from positivist spatial science to Marxist radical geography?", ["David Harvey", "Richard Peet", "Neil Smith", "Doreen Massey"], 0], [6, "Match List-I (Arab Geographer) with List-II (Famous Work):\nList-I (Arab Geographer)  |  List-II (Famous Work)\nA. Al-Idrisi  |  I. Kitab-ul-Hind\nB. Al-Biruni  |  II. Amusements for Him Who Desires to Travel Around the World (Roger's Book)\nC. Ibn Battuta  |  III. Meadows of Gold and Mines of Gems\nD. Al-Masudi  |  IV. Rihla (Travels)", ["A-II, B-I, C-IV, D-III", "A-I, B-II, C-IV, D-III", "A-II, B-IV, C-I, D-III", "A-III, B-I, C-IV, D-II"], 0], [6, "Who introduced the dichotomy between Systematic (General) Geography and Regional (Special) Geography in Geographia Generalis (1650)?", ["Bernhardus Varenius", "Immanuel Kant", "Alexander von Humboldt", "Carl Ritter"], 0], [6, "Arrange the following paradigms in modern geographic thought in chronological order of their emergence:\n1. Environmental Determinism\n2. Regional Differentiation (Chorology)\n3. Quantitative Revolution (Spatial Science)\n4. Behavioral & Humanistic Geography\n5. Postmodernism & Critical Geographies", ["1, 2, 3, 4, 5", "1, 3, 2, 4, 5", "2, 1, 3, 4, 5", "1, 2, 4, 3, 5"], 0], [6, "Which French geographer founded the Annales de Géographie and developed the concept of Genre de Vie (way of life) and Pays?", ["Paul Vidal de la Blache", "Jean Brunhes", "Élisée Reclus", "Albert Demangeon"], 0], [6, "Who coined the term \"Stop-and-Go Determinism\" (Neo-Determinism), comparing humanity's role in nature to a traffic controller?", ["Griffith Taylor", "Ellsworth Huntington", "Friedrich Ratzel", "Lucien Febvre"], 0], [6, "Given below are two statements:\nStatement I: Fred K. Schaefer’s 1953 paper \"Exceptionalism in Geography: A Methodological Examination\" attacked Hartshorne’s idiographic chorology and advocated for nomothetic law-seeking spatial science.\nStatement II: The Quantitative Revolution rejected mathematical modeling and statistical hypothesis testing in favor of purely descriptive regional monographs.", ["Both Statement I and Statement II are true", "Both Statement I and Statement II are false", "Statement I is true but Statement II is false", "Statement I is false but Statement II is true"], 2], [6, "Who wrote Erdkunde (19 volumes) and emphasized teleological, holistic regional geography?", ["Carl Ritter", "Alexander von Humboldt", "Oscar Peschel", "Alfred Hettner"], 0], [6, "Which ancient Greek scholar first calculated the circumference of the Earth with remarkable accuracy using sun angles at Syene and Alexandria, and coined the term Geographia?", ["Eratosthenes", "Hipparchus", "Anaximander", "Posidonius"], 0], [7, "Match List-I (Map Projection) with List-II (Key Property / Best Use):\nList-I (Map Projection)  |  List-II (Key Property / Best Use)\nA. Mercator Projection  |  I. Equal-area world distribution maps\nB. Mollweide Projection  |  II. Conformal navigation with straight rhumb lines\nC. Gnomonic Projection  |  III. Great circle routes shown as straight lines\nD. Bonne’s Projection  |  IV. Modified conical equal-area regional maps", ["A-II, B-I, C-III, D-IV", "A-I, B-II, C-III, D-IV", "A-II, B-III, C-I, D-IV", "A-IV, B-I, C-III, D-II"], 0], [7, "In a drainage basin of area A = 45 km², if the total length of all streams of all orders is L = 135 km, what is the Drainage Density (Dd)?", ["0.33 km/km²", "3.00 km/km²", "90.0 km/km²", "6075 km/km²"], 1], [7, "Which of the following morphometric parameters is calculated using the formula Re = [2 √(A/π)] / Lb (where A is basin area and Lb is basin length)?", ["Circulatory Ratio (Rc)", "Elongation Ratio (Re)", "Form Factor (Rf)", "Ruggedness Number (Rn)"], 1], [7, "Match List-I (Remote Sensing Resolution) with List-II (Definition):\nList-I (Resolution)  |  List-II (Definition) I. Revisit time of the satellite over the exact same\nA. Spatial Resolution location II. Number and width of electromagnetic wavelength\nB. Spectral Resolution bands III. Sensitivity to small differences in energy intensity\nC. Radiometric Resolution (bit-depth) IV. Ground size of the smallest discernible pixel\nD. Temporal Resolution (IFOV)", ["A-IV, B-II, C-III, D-I", "A-II, B-IV, C-III, D-I", "A-IV, B-III, C-II, D-I", "A-I, B-II, C-III, D-IV"], 0], [7, "In a Digital Elevation Model (DEM), what does a Hillshade surface represent?", ["Hypothetical illumination of terrain from a specified sun azimuth and altitude angle", "Total accumulated water flow into each raster cell", "Compass direction that a topographic slope faces (Aspect)", "Chemical mineral composition of surface rocks"], 0], [7, "Which statistical measure of dispersion is unaffected by extreme outliers and is calculated as half the difference between the third quartile (Q3) and first quartile (Q1)?", ["Standard Deviation", "Variance", "Interquartile Range / Quartile Deviation", "Range"], 2], [7, "In Nearest Neighbor Analysis (Rn) developed by Clark and Evans, what does a value of Rn = 2.15 indicate about a settlement distribution?", ["Completely clustered pattern", "Purely random distribution", "Perfectly uniform / regular hexagonal spacing", "Linear ribbon pattern"], 2], [7, "Which type of scattering in the atmosphere is primarily responsible for the blue color of the clear sky and occurs when gas molecules are much smaller than the wavelength of incoming solar radiation?", ["Mie Scattering", "Rayleigh Scattering", "Non-selective Scattering", "Raman Scattering"], 1], [7, "In GIS topology, which rule ensures that adjacent polygons (such as state boundaries) share a single common boundary line without gaps or overlaps?", ["Connectivity", "Contiguity / Planar Topology", "Buffering", "Geocoding"], 1], [7, "On a standard Survey of India (SOI) topographical sheet at a scale of 1:50,000, what is the Representative Fraction (R.F.) and ground distance represented by 2 cm on the map?", ["R.F. 1:50,000; Ground distance 1 km", "R.F. 1:50,000; Ground distance 10 km", "R.F. 1:25,000; Ground distance 0.5 km", "R.F. 1:100,000; Ground distance 2 km"], 0], [8, "Arrange the following Himalayan tectonic/structural divisions from South to North:\n1. Main Frontal Thrust (MFT) / Himalayan Frontal Fault\n2. Main Boundary Thrust (MBT)\n3. Main Central Thrust (MCT)\n4. Indus-Tsangpo Suture Zone (ITSZ)", ["1, 2, 3, 4", "4, 3, 2, 1", "1, 3, 2, 4", "2, 1, 3, 4"], 0], [8, "Match List-I (Mountain Pass) with List-II (State / Union Territory):\nList-I (Mountain Pass)  |  List-II (State / Union Territory)\nA. Zoji La  |  I. Arunachal Pradesh\nB. Shipki La  |  II. Ladakh / Jammu & Kashmir\nC. Mana Pass  |  III. Himachal Pradesh\nD. Bum La  |  IV. Uttarakhand", ["A-II, B-III, C-IV, D-I", "A-III, B-II, C-IV, D-I", "A-II, B-IV, C-III, D-I", "A-I, B-III, C-IV, D-II"], 0], [8, "Arrange the following West-flowing rivers of Peninsular India from North to South:\n1. Sabarmati\n2. Mahi\n3. Narmada\n4. Tapi\n5. Mandovi", ["1, 2, 3, 4, 5", "2, 1, 3, 4, 5", "1, 2, 4, 3, 5", "1, 3, 2, 4, 5"], 0], [8, "Which of the following Indian soil groups covers the largest geographical area in India and is characterized by Bhangar (older alluvium with kankar nodules) and Khadar (newer flood-plain alluvium)?", ["Black (Regur) Soils", "Alluvial Soils", "Red and Yellow Soils", "Laterite Soils"], 1], [8, "Given below are two statements:\nAssertion (A): The Tamil Nadu coast receives the bulk of its annual rainfall during October to December rather than June to September.\nReason (R): During the South-West Monsoon, Tamil Nadu lies in the rain-shadow region of the Western Ghats, whereas during the North-East Monsoon, moisture-laden winds blow from the Bay of Bengal onto the Coromandel Coast.", ["Both A and R are true and R is the correct explanation of A", "Both A and R are true but R is NOT the correct explanation of A", "A is true but R is false", "A is false but R is true"], 0], [8, "Match List-I (Mineral Resource) with List-II (Famous Mining Center in India):\nList-I (Mineral Resource)  |  List-II (Mining Center)\nA. Copper  |  I. Jaduguda (Jharkhand)\nB. Uranium  |  II. Khetri (Rajasthan)\nC. Iron Ore  |  III. Bailadila (Chhattisgarh)\nD. Diamond  |  IV. Panna (Madhya Pradesh)", ["A-II, B-I, C-III, D-IV", "A-I, B-II, C-III, D-IV", "A-II, B-III, C-I, D-IV", "A-IV, B-I, C-III, D-II"], 0], [8, "According to Census 2011, arrange the following Indian States in descending order of their Population Density (persons per sq. km):\n1. Bihar\n2. West Bengal\n3. Kerala\n4. Uttar Pradesh", ["1, 2, 3, 4", "2, 1, 3, 4", "1, 2, 4, 3", "1, 3, 2, 4"], 0], [8, "According to Census 2011, which of the following pairs of extreme demographic indicators in India is INCORRECTLY matched?", ["Highest Literacy Rate — Kerala (94.0%)", "Lowest Literacy Rate — Bihar (61.8%)", "Highest Sex Ratio among States — Kerala (1084)", "Lowest Sex Ratio among States — Punjab (879)"], 3], [8, "Which year is known as the \"Year of Great Demographic Divide\" in India’s demographic history because India’s population experienced its only negative decadal growth rate (−0.31%)?", ["1911", "1921", "1951", "1971"], 1], [8, "Match List-I (Biosphere Reserve in India) with List-II (State):\nList-I (Biosphere Reserve)  |  List-II (State)\nA. Nokrek  |  I. Odisha\nB. Simlipal  |  II. Meghalaya\nC. Agasthyamalai  |  III. Assam\nD. Manas  |  IV. Kerala / Tamil Nadu", ["A-II, B-I, C-IV, D-III", "A-I, B-II, C-IV, D-III", "A-II, B-IV, C-I, D-III", "A-III, B-I, C-IV, D-II"], 0], [8, "Which of the following is the longest National Waterway of India (Prayagraj to Haldia along the Ganga- Bhagirathi-Hooghly river system)?", ["National Waterway 1 (NW-1)", "National Waterway 2 (NW-2)", "National Waterway 3 (NW-3)", "National Waterway 4 (NW-4)"], 0], [8, "Identify the INCORRECT match between Agro-Climatic / Agricultural Revolutions in India and their associated commodities:", ["Grey Revolution — Fertilizer production", "Silver Revolution — Egg and Poultry production", "Round Revolution — Potato production", "Golden Fibre Revolution — Silk production"], 3], [8, "Which Damodar Valley Corporation (DVC) dam is constructed across the Barakar River in Jharkhand?\n1. Tilaiya Dam\n2. Maithon Dam\n3. Panchet Dam\n4. Konar Dam", ["1 and 2 only", "2 and 3 only", "1 and 4 only", "3 and 4 only"], 0], [8, "In India, Karewas—thick lacustrine and glacio-fluvial deposits famous for saffron (Zafran) cultivation—are found in:", ["Kashmir Valley", "Doon Valley", "Kangra Valley", "Imphal Basin"], 0], [8, "Arrange the following Major Ports of India along the East Coast from North to South:\n1. Paradip\n2. Visakhapatnam\n3. Ennore (Kamarajar)\n4. Tuticorin (V.O. Chidambaranar)", ["1, 2, 3, 4", "2, 1, 3, 4", "1, 3, 2, 4", "1, 2, 4, 3"], 0], [8, "Which of the following Iron and Steel plants in India was established during the Second Five-Year Plan with technical collaboration from the former Soviet Union (USSR)?", ["Rourkela Steel Plant", "Bhilai Steel Plant", "Durgapur Steel Plant", "Tata Iron and Steel Company (TISCO)"], 1], [8, "According to the India State of Forest Report (ISFR), which Indian State has the largest total forest cover by area?", ["Arunachal Pradesh", "Madhya Pradesh", "Chhattisgarh", "Mizoram"], 1], [8, "The Palghat Gap (Palakkad Gap), a major low-elevation mountain pass in the Western Ghats facilitating rail and road transport, separates:", ["Nilgiri Hills and Anaimalai Hills", "Anaimalai Hills and Cardamom Hills", "Bababudan Hills and Nilgiri Hills", "Sahyadri and Satpura Ranges"], 0], [9, "What is the monsoon trough over the Indo-Gangetic Plain during July fundamentally associated with?", ["Southward shift of the Subtropical High-Pressure Belt", "Northward migration of the Inter-Tropical Convergence Zone (ITCZ)", "Onset of Western Disturbances from the Mediterranean", "Weakening of the Mascarene High"], 1, "The Indian Summer Monsoon is a complex coupled ocean-atmosphere phenomenon driven primarily by differential seasonal heating of the Asian landmass and the surrounding Indian Ocean, alongside the seasonal northward migration of the Inter-Tropical Convergence Zone (ITCZ) to roughly 20°N–25°N over the Indo-Gangetic Plain (forming the Monsoon Trough). Upper-tropospheric dynamics play an equally decisive role: the removal of the Subtropical Westerly Jet (STWJ) north of the Tibetan Plateau and the establishment of the Tropical Easterly Jet (TEJ) at around 150 hPa enhance upper-level divergence and surface low-pressure intensification. Simultaneously, the cross-equatorial Somali Jet strengthens moisture transport from the southern Indian Ocean toward the Indian subcontinent."], [9, "Which upper-tropospheric wind system forms over peninsular India and the Indian Ocean during the summer monsoon due to intense heating of the Tibetan Plateau?", ["Polar Night Jet", "Tropical Easterly Jet (TEJ)", "Subtropical Westerly Jet (STWJ)", "Polar Front Jet"], 1, "The Indian Summer Monsoon is a complex coupled ocean-atmosphere phenomenon driven primarily by differential seasonal heating of the Asian landmass and the surrounding Indian Ocean, alongside the seasonal northward migration of the Inter-Tropical Convergence Zone (ITCZ) to roughly 20°N–25°N over the Indo-Gangetic Plain (forming the Monsoon Trough). Upper-tropospheric dynamics play an equally decisive role: the removal of the Subtropical Westerly Jet (STWJ) north of the Tibetan Plateau and the establishment of the Tropical Easterly Jet (TEJ) at around 150 hPa enhance upper-level divergence and surface low-pressure intensification. Simultaneously, the cross-equatorial Somali Jet strengthens moisture transport from the southern Indian Ocean toward the Indian subcontinent."], [9, "The low-level cross-equatorial jet stream that hugs the East African coast and accelerates moisture transport into the Arabian Sea during the monsoon is known as the:", ["Harmattan", "Somali (Findlater) Jet", "Mistral", "Chinook"], 1, "The Indian Summer Monsoon is a complex coupled ocean-atmosphere phenomenon driven primarily by differential seasonal heating of the Asian landmass and the surrounding Indian Ocean, alongside the seasonal northward migration of the Inter-Tropical Convergence Zone (ITCZ) to roughly 20°N–25°N over the Indo-Gangetic Plain (forming the Monsoon Trough). Upper-tropospheric dynamics play an equally decisive role: the removal of the Subtropical Westerly Jet (STWJ) north of the Tibetan Plateau and the establishment of the Tropical Easterly Jet (TEJ) at around 150 hPa enhance upper-level divergence and surface low-pressure intensification. Simultaneously, the cross-equatorial Somali Jet strengthens moisture transport from the southern Indian Ocean toward the Indian subcontinent."], [9, "Which high-pressure cell located near Madagascar in the southern Indian Ocean acts as a primary source region for South-West Monsoon winds?", ["Azores High", "Siberian High", "Mascarene High", "Hawaiian High"], 2, "The Indian Summer Monsoon is a complex coupled ocean-atmosphere phenomenon driven primarily by differential seasonal heating of the Asian landmass and the surrounding Indian Ocean, alongside the seasonal northward migration of the Inter-Tropical Convergence Zone (ITCZ) to roughly 20°N–25°N over the Indo-Gangetic Plain (forming the Monsoon Trough). Upper-tropospheric dynamics play an equally decisive role: the removal of the Subtropical Westerly Jet (STWJ) north of the Tibetan Plateau and the establishment of the Tropical Easterly Jet (TEJ) at around 150 hPa enhance upper-level divergence and surface low-pressure intensification. Simultaneously, the cross-equatorial Somali Jet strengthens moisture transport from the southern Indian Ocean toward the Indian subcontinent."], [9, "When the axis of the Monsoon Trough shifts northward close to the foothills of the Himalayas, resulting in heavy rainfall in the Himalayan catchments and dry conditions over the plains, the phenomenon is called:", ["Burst of Monsoon", "Break in the Monsoon", "Retreating Monsoon", "Mango Showers"], 1, "The Indian Summer Monsoon is a complex coupled ocean-atmosphere phenomenon driven primarily by differential seasonal heating of the Asian landmass and the surrounding Indian Ocean, alongside the seasonal northward migration of the Inter-Tropical Convergence Zone (ITCZ) to roughly 20°N–25°N over the Indo-Gangetic Plain (forming the Monsoon Trough). Upper-tropospheric dynamics play an equally decisive role: the removal of the Subtropical Westerly Jet (STWJ) north of the Tibetan Plateau and the establishment of the Tropical Easterly Jet (TEJ) at around 150 hPa enhance upper-level divergence and surface low-pressure intensification. Simultaneously, the cross-equatorial Somali Jet strengthens moisture transport from the southern Indian Ocean toward the Indian subcontinent."], [9, "Which of the following is an example of a ubiquitous raw material in Weber’s industrial location framework?", ["Iron ore", "Bauxite", "Water or air available everywhere", "Coking coal"], 2, "Alfred Weber’s Theory of the Location of Industries (1909) seeks to determine the least-cost location for a manufacturing plant under assumptions of uniform transport rates, fixed locations of raw materials and markets, and immobile labor pools. Weber classified raw materials into ubiquitous and localized types, and further subdivided localized materials into pure and weight-losing categories. Using the locational triangle, Weber demonstrated how transport costs pull the plant toward either the raw material source or the market depending on the Material Index. He subsequently introduced labor cost distortion via isodapanes and agglomeration economies as secondary spatial forces that can pull an industry away from its minimum transport cost point."], [9, "If a manufacturing process uses pure (non-weight-losing) localized raw materials with a Material Index equal to 1, where will the least-cost location typically be situated?", ["Strictly inside a deep coal mine", "At the market or anywhere along the straight line between raw material and market", "At the farthest point from both market and raw material", "Exclusively at deep-water seaports"], 1, "Alfred Weber’s Theory of the Location of Industries (1909) seeks to determine the least-cost location for a manufacturing plant under assumptions of uniform transport rates, fixed locations of raw materials and markets, and immobile labor pools. Weber classified raw materials into ubiquitous and localized types, and further subdivided localized materials into pure and weight-losing categories. Using the locational triangle, Weber demonstrated how transport costs pull the plant toward either the raw material source or the market depending on the Material Index. He subsequently introduced labor cost distortion via isodapanes and agglomeration economies as secondary spatial forces that can pull an industry away from its minimum transport cost point."], [9, "In Weber’s model, lines joining points of equal transport cost for a single product or raw material are termed:", ["Isobars", "Isotims", "Isohyets", "Isogons"], 1, "Alfred Weber’s Theory of the Location of Industries (1909) seeks to determine the least-cost location for a manufacturing plant under assumptions of uniform transport rates, fixed locations of raw materials and markets, and immobile labor pools. Weber classified raw materials into ubiquitous and localized types, and further subdivided localized materials into pure and weight-losing categories. Using the locational triangle, Weber demonstrated how transport costs pull the plant toward either the raw material source or the market depending on the Material Index. He subsequently introduced labor cost distortion via isodapanes and agglomeration economies as secondary spatial forces that can pull an industry away from its minimum transport cost point."], [9, "Under what condition will an industry relocate from its Minimum Transport Cost Point (MTCP) to a cheaper labor location?", ["When the cheap labor site lies outside the Critical Isodapane", "When the cheap labor site lies inside the Critical Isodapane", "Whenever labor unions are absent", "Only when the Material Index exceeds 10"], 1, "Alfred Weber’s Theory of the Location of Industries (1909) seeks to determine the least-cost location for a manufacturing plant under assumptions of uniform transport rates, fixed locations of raw materials and markets, and immobile labor pools. Weber classified raw materials into ubiquitous and localized types, and further subdivided localized materials into pure and weight-losing categories. Using the locational triangle, Weber demonstrated how transport costs pull the plant toward either the raw material source or the market depending on the Material Index. He subsequently introduced labor cost distortion via isodapanes and agglomeration economies as secondary spatial forces that can pull an industry away from its minimum transport cost point."], [9, "Which factor in Weber’s theory explains why multiple firms cluster together in an urban industrial district to share specialized infrastructure, skilled labor, and ancillary services?", ["Deglomeration", "Agglomeration economies", "Spatial margin of profitability", "Satisficing behavior"], 1, "Alfred Weber’s Theory of the Location of Industries (1909) seeks to determine the least-cost location for a manufacturing plant under assumptions of uniform transport rates, fixed locations of raw materials and markets, and immobile labor pools. Weber classified raw materials into ubiquitous and localized types, and further subdivided localized materials into pure and weight-losing categories. Using the locational triangle, Weber demonstrated how transport costs pull the plant toward either the raw material source or the market depending on the Material Index. He subsequently introduced labor cost distortion via isodapanes and agglomeration economies as secondary spatial forces that can pull an industry away from its minimum transport cost point."]];
+;
+
+const KEY = 'ugcNetQuestions_v3';
+const TOTAL_SECS = 240 * 60;   // total time: 240 minutes (2 papers x 120 min)
+let Q;
+try {
+  localStorage.removeItem('ugcNetQuestions');
+  localStorage.removeItem('ugcNetQuestions_v2');
+  const s = localStorage.getItem(KEY);
+  Q = s ? JSON.parse(s) : structuredCopy();
+} catch (err) {
+  Q = structuredCopy();
+}
+function structuredCopy() { return JSON.parse(JSON.stringify(DEFAULT_Q)); }
+
+// sab kuch ek jagah
+const st = {
+  n: Q.length, ans: [], pick: [], mark: [], seen: [],
+  i: 0, secs: TOTAL_SECS, tid: null, edit: -1,
+  user: '', auto: false, live: false, why: '',
+  busy: false, t0: 0   // busy = confirm box khula hai, t0 = test start time
+};
+
+const el = id => document.getElementById(id);
+const on = (id, ev, fn) => el(id).addEventListener(ev, fn);
+
+function fresh() {
+  st.n = Q.length;
+  st.ans = new Array(st.n).fill(-1);
+  st.pick = new Array(st.n).fill(-1);
+  st.mark = new Array(st.n).fill(false);
+  st.seen = new Array(st.n).fill(false);
+}
+fresh();
+
+// start password hamesha ek hi: Maurya (capital/small koi bhi chalega)
+const startPw = 'maurya';
+const restartPw = 'geography';
+
+function go(screen) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  el(screen).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function gate(inputId, errId, pw, cb) {
+  const typed = el(inputId).value.trim().toLowerCase();
+  if (typed !== pw) {
+    el(errId).textContent = 'Wrong password, please try again.';
+    return;
+  }
+  el(errId).textContent = '';
+  el(inputId).value = '';
+  cb();
+}
+
+document.querySelectorAll('.eye-btn').forEach(btn => {
+  btn.onclick = () => {
+    const box = el(btn.dataset.target);
+    const hidden = box.type === 'password';
+    box.type = hidden ? 'text' : 'password';
+    btn.classList.toggle('showing', hidden);
+  };
+});
+
+// ---------- fullscreen ----------
+const inFull = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+
+function fullOn() {
+  const d = document.documentElement;
+  const f = d.requestFullscreen || d.webkitRequestFullscreen;
+  if (!f) return;
+  try {
+    const r = f.call(d);
+    if (r && r.catch) r.catch(() => {});
+  } catch (err) {}
+}
+function fullOff() {
+  if (!inFull()) return;
+  const f = document.exitFullscreen || document.webkitExitFullscreen;
+  if (!f) return;
+  try {
+    const r = f.call(document);
+    if (r && r.catch) r.catch(() => {});
+  } catch (err) {}
+}
+['fullscreenchange', 'webkitfullscreenchange'].forEach(ev => {
+  document.addEventListener(ev, () => {
+    if (st.live) el('fsOverlay').style.display = inFull() ? 'none' : 'flex';
+  });
+});
+on('fsBackBtn', 'click', fullOn);
+
+// doosra tab ya koi bhi app khuli toh test khatam
+function kickOut() {
+  if (!st.live) return;
+  st.why = 'tab';
+  st.auto = true;
+  clearInterval(st.tid);
+  submitNow();
+}
+
+// same browser mein naya tab
+document.addEventListener('visibilitychange', () => {
+  if (st.live && document.hidden) kickOut();
+});
+
+// browser ke bahar koi dusri app / window (alt+tab, notification, split screen)
+window.addEventListener('blur', () => {
+  if (!st.live || st.busy) return;
+  if (Date.now() - st.t0 < 2000) return;   // fullscreen on hote waqt jhoota blur aa jata hai
+  setTimeout(() => {
+    if (st.live && !st.busy && !document.hasFocus()) kickOut();
+  }, 250);
+});
+
+for (const ev of ['contextmenu', 'copy', 'cut', 'paste', 'dragstart']) {
+  document.addEventListener(ev, e => { if (st.live) e.preventDefault(); });
+}
+document.addEventListener('keydown', e => {
+  if (!st.live) return;
+  const k = e.key.toLowerCase();
+  if (e.key === 'F12') return e.preventDefault();
+  if (e.ctrlKey && ['c', 'x', 'v', 'u', 's', 'p', 'a'].includes(k)) return e.preventDefault();
+  if (e.ctrlKey && e.shiftKey && ['i', 'j', 'c'].includes(k)) e.preventDefault();
+});
+
+// ---------- gate, naam, restart ----------
+on('pwBtn', 'click', () => gate('pwInput', 'pwErr', startPw, () => go('nameScreen')));
+on('rsBtn', 'click', () => gate('rsInput', 'rsErr', restartPw, restart));
+on('nameBtn', 'click', () => {
+  const v = el('nameInput').value.trim();
+  if (!v) {
+    el('nameErr').textContent = 'Please enter your name.';
+    return;
+  }
+  st.user = v;
+  el('nameErr').textContent = '';
+  go('startScreen');
+});
+on('retakeBtn', 'click', () => go('restartScreen'));
+
+// enter dabane par button click
+for (const [inp, btn] of [['pwInput', 'pwBtn'], ['rsInput', 'rsBtn'], ['nameInput', 'nameBtn'], ['adminPwInput', 'adminPwBtn']]) {
+  on(inp, 'keydown', e => { if (e.key === 'Enter') el(btn).click(); });
+}
+
+function restart() {
+  fresh();
+  st.live = false; st.why = ''; st.auto = false;
+  st.i = 0; st.secs = TOTAL_SECS;
+  clearInterval(st.tid);
+  el('timerBox').textContent = '240:00';
+  el('timerBox').classList.remove('low');
+  el('agreeBox').checked = false;
+  el('startBtn').disabled = true;
+  el('nameInput').value = '';
+  st.user = '';
+  go('nameScreen');
+}
+
+on('agreeBox', 'change', e => { el('startBtn').disabled = !e.target.checked; });
+on('startBtn', 'click', begin);
+on('submitBtn', 'click', () => {
+  const done = st.ans.filter(a => a !== -1).length;
+  const msg = `You have answered ${done} questions, ${st.n - done} remaining.\nDo you want to submit the test?`;
+  st.busy = true;
+  const ok = confirm(msg);
+  setTimeout(() => { st.busy = false; }, 500);
+  if (ok) {
+    clearInterval(st.tid);
+    submitNow();
+  }
+});
+
+on('prevBtn', 'click', () => jump(st.i - 1));
+on('nextBtn', 'click', () => {
+  st.seen[st.i] = true;
+  st.ans[st.i] = st.pick[st.i];
+  if (st.ans[st.i] !== -1) st.mark[st.i] = false;
+  jump(st.i + 1);
+  paintPalette();
+});
+on('markBtn', 'click', () => {
+  st.ans[st.i] = st.pick[st.i];
+  st.mark[st.i] = true;
+  st.seen[st.i] = true;
+  jump(st.i + 1);
+  paintPalette();
+});
+on('clearBtn', 'click', () => {
+  st.ans[st.i] = -1;
+  st.pick[st.i] = -1;
+  paintQuestion();
+  paintPalette();
+});
+
+on('keyBtn', 'click', () => {
+  const box = el('keyBox');
+  const wasOpen = box.style.display !== 'none';
+  box.style.display = wasOpen ? 'none' : 'block';
+  el('keyBtn').textContent = wasOpen ? '📋 Answer Key' : 'Hide Answer Key';
+  if (!wasOpen) box.scrollIntoView({ behavior: 'smooth' });
+});
+on('pdfBtn', 'click', () => {
+  const title = document.title;
+  const safe = (st.user || 'Student').replace(/[^\w\u0900-\u097F ]+/g, '').trim().replace(/\s+/g, '_');
+  document.title = 'UGC_NET_Mock_Answer_Key_' + safe;
+  window.print();
+  setTimeout(() => { document.title = title; }, 1000);
+});
+
+// ---------- admin ----------
+on('adminLink', 'click', () => go('adminLoginScreen'));
+on('adminBackBtn', 'click', () => go('gateScreen'));
+on('adminExitBtn', 'click', () => go('gateScreen'));
+on('adminPwBtn', 'click', () => {
+  if (el('adminPwInput').value.trim() !== '0987') {
+    el('adminPwErr').textContent = 'Wrong password.';
+    return;
+  }
+  el('adminPwErr').textContent = '';
+  el('adminPwInput').value = '';
+  paintAdmin();
+  go('adminPanel');
+});
+
+on('addQBtn', 'click', () => {
+  st.edit = -1;
+  el('formTitle').textContent = 'New Question';
+  el('fText').value = '';
+  [0, 1, 2, 3].forEach(n => { el('fOpt' + n).value = ''; });
+  el('fAns').value = '0';
+  el('addFormBox').style.display = 'block';
+  el('addFormBox').scrollIntoView({ behavior: 'smooth' });
+});
+on('cancelQBtn', 'click', () => { el('addFormBox').style.display = 'none'; });
+on('saveQBtn', 'click', () => {
+  const text = el('fText').value.trim();
+  const opts = [0, 1, 2, 3].map(n => el('fOpt' + n).value.trim());
+  const right = parseInt(el('fAns').value);
+  if (!text || opts.includes('')) {
+    alert('Please fill question text and all 4 options.');
+    return;
+  }
+  const unit = (st.edit >= 0 && Q[st.edit]) ? Q[st.edit][0] : 1;
+  const item = [unit, text, opts, right];
+  if (st.edit >= 0 && Q[st.edit][4]) item.push(Q[st.edit][4]);   // passage na udde
+  if (st.edit >= 0) Q[st.edit] = item;
+  else Q.push(item);
+  fresh();
+  el('addFormBox').style.display = 'none';
+  paintAdmin();
+});
+on('saveAllBtn', 'click', () => {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(Q));
+    alert('✅ All questions saved successfully!');
+  } catch (err) {
+    alert('Save failed: ' + err.message);
+  }
+});
+
+function paintAdmin() {
+  const list = el('adminQList');
+  list.innerHTML = '';
+  if (Q.length === 0) {
+    list.innerHTML = '<p style="text-align:center;color:#666;">No questions yet. Click "+ Add Question".</p>';
+    return;
+  }
+  Q.forEach(([unit, text, opts, right], i) => {
+    const card = document.createElement('div');
+    card.className = 'admin-card';
+    const spans = opts.map((o, j) => {
+      const ok = j === right;
+      return `<span style="${ok ? 'font-weight:700;color:#166534;' : ''}">${j + 1}. ${o}${ok ? ' ✓' : ''}</span>`;
+    }).join('');
+    card.innerHTML = `
+      <div class="q-head">
+        <span class="q-num">Q${i + 1}</span>
+        <div class="admin-actions">
+          <button class="btn btn-outline" style="padding:6px 12px;font-size:12px;" data-edit="${i}">✏️ Edit</button>
+          <button class="btn btn-danger" style="padding:6px 12px;font-size:12px;" data-del="${i}">🗑️ Delete</button>
+        </div>
+      </div>
+      <div class="q-text">${text}</div>
+      <div class="opts-list">${spans}</div>`;
+    list.appendChild(card);
+  });
+
+  list.querySelectorAll('[data-edit]').forEach(b => {
+    b.onclick = () => {
+      const i = +b.dataset.edit;
+      const [, text, opts, right] = Q[i];
+      st.edit = i;
+      el('formTitle').textContent = 'Edit Question #' + (i + 1);
+      el('fText').value = text;
+      opts.forEach((o, n) => { el('fOpt' + n).value = o; });
+      el('fAns').value = right;
+      el('addFormBox').style.display = 'block';
+      el('addFormBox').scrollIntoView({ behavior: 'smooth' });
+    };
+  });
+  list.querySelectorAll('[data-del]').forEach(b => {
+    b.onclick = () => {
+      const i = +b.dataset.del;
+      if (!confirm('Delete Question #' + (i + 1) + '?')) return;
+      Q.splice(i, 1);
+      fresh();
+      paintAdmin();
+    };
+  });
+}
+
+// ---------- exam -----------
+function begin() {
+  st.live = true; st.why = ''; st.auto = false;
+  st.t0 = Date.now();
+  document.body.classList.add('exam-on');
+  fullOn();
+  el('startScreen').classList.remove('active');
+  el('examScreen').classList.add('active');
+  makePalette();
+  jump(0);
+  st.tid = setInterval(tickTock, 1000);
+}
+
+function tickTock() {
+  st.secs -= 1;
+  const mm = String(Math.floor(st.secs / 60)).padStart(2, '0');
+  const ss = String(st.secs % 60).padStart(2, '0');
+  el('timerBox').textContent = mm + ':' + ss;
+  if (st.secs <= 300) el('timerBox').classList.add('low');
+  if (st.secs <= 0) {
+    clearInterval(st.tid);
+    st.auto = true;
+    submitNow();
+  }
+}
+
+function makePalette() {
+  const grid = el('paletteGrid');
+  grid.innerHTML = '';
+  for (let n = 0; n < st.n; n++) {
+    const b = document.createElement('button');
+    b.className = 'pbtn';
+    b.textContent = n + 1;
+    b.onclick = () => { st.seen[st.i] = true; jump(n); };
+    grid.appendChild(b);
+  }
+}
+
+function jump(n) {
+  if (n < 0 || n >= st.n) return;
+  st.pick[st.i] = st.ans[st.i];
+  st.seen[st.i] = true;
+  st.i = n;
+  st.seen[n] = true;
+  paintQuestion();
+  paintPalette();
+}
+
+function paintQuestion() {
+  const [, text, opts, , passage] = Q[st.i];
+  el('unitTag').textContent = '';
+  el('qNumLabel').textContent = `Question ${st.i + 1} / ${st.n}`;
+  el('qText').textContent = text;
+  const pb = el('passageBox');
+  if (passage) { pb.textContent = passage; pb.style.display = 'block'; }
+  else pb.style.display = 'none';
+  const box = el('optsBox');
+  box.innerHTML = '';
+  opts.forEach((o, idx) => {
+    const row = document.createElement('div');
+    row.className = 'opt' + (st.pick[st.i] === idx ? ' selected' : '');
+    row.innerHTML = '<span class="dot"></span><span>' + o + '</span>';
+    row.onclick = () => { st.pick[st.i] = idx; paintQuestion(); };
+    box.appendChild(row);
+  });
+  el('prevBtn').disabled = st.i === 0;
+  el('nextBtn').textContent = st.i === st.n - 1 ? 'Save' : 'Save & Next →';
+}
+
+function paintPalette() {
+  document.querySelectorAll('.pbtn').forEach((b, i) => {
+    b.classList.remove('st-nv', 'st-na', 'st-an', 'st-mk', 'cur');
+    if (st.mark[i]) b.classList.add('st-mk');
+    else if (st.ans[i] !== -1) b.classList.add('st-an');
+    else if (st.seen[i]) b.classList.add('st-na');
+    else b.classList.add('st-nv');
+    if (i === st.i) b.classList.add('cur');
+  });
+}
+
+function submitNow() {
+  st.live = false;
+  document.body.classList.remove('exam-on');
+  el('fsOverlay').style.display = 'none';
+  fullOff();
+  el('examScreen').classList.remove('active');
+  el('resultScreen').classList.add('active');
+  window.scrollTo(0, 0);
+
+  let good = 0, bad = 0, skipped = 0;
+  Q.forEach((q, i) => {
+    if (st.ans[i] === -1) skipped++;
+    else if (st.ans[i] === q[3]) good++;
+    else bad++;
+  });
+
+  el('scoreBig').textContent = good * 2 + '/' + st.n * 2;
+  el('stCorrect').textContent = good;
+  el('stAttempt').textContent = good + bad;
+  el('stNotAttempt').textContent = skipped;
+  el('resName').textContent = st.user;
+  el('stWrong').textContent = bad;
+  el('stSkip').textContent = skipped;
+  el('stPct').textContent = Math.round(good / st.n * 100) + '%';
+
+  let note = 'Your Score';
+  if (st.why === 'tab') note = '⚠️ You opened another tab/window/app — the test was auto-submitted. Your Score';
+  else if (st.auto) note = '⏰ 240 minutes are over — the test was auto-submitted. Your Score';
+  el('resNote').textContent = note;
+
+  const review = el('reviewList');
+  review.innerHTML = '';
+  const rows = el('keyTbody');
+  rows.innerHTML = '';
+
+  Q.forEach(([, text, opts, right], i) => {
+    const got = st.ans[i];
+    const card = document.createElement('div');
+    let cls = 'skip', label = 'Skipped', box = 'review-card', res = '— Skipped';
+    if (got === right) { cls = 'ok'; label = 'Correct'; box = 'review-card right'; res = '✅ Correct'; }
+    else if (got !== -1) { cls = 'no'; label = 'Wrong'; box = 'review-card wrong'; res = '❌ Wrong'; }
+    card.className = box;
+
+    let html = `<div class="rlabel ${cls}">Q${i + 1} · ${label}</div>`;
+    html += `<div style="font-size:14px;white-space:pre-line;">${text}</div>`;
+    html += `<div class="ans-line">Correct answer: <b>${right + 1}. ${opts[right]}</b></div>`;
+    if (got !== -1 && got !== right) html += `<div class="ans-line">Your answer: ${got + 1}. ${opts[got]}</div>`;
+    card.innerHTML = html;
+    review.appendChild(card);
+
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${i + 1}</td><td><b>${right + 1}</b></td><td>${got === -1 ? '—' : got + 1}</td><td>${res}</td>`;
+    rows.appendChild(tr);
+  });
+
+  el('keyBox').style.display = 'none';
+  el('keyBtn').textContent = '📋 Answer Key';
+}
+</script>
+</body>
+</html>
